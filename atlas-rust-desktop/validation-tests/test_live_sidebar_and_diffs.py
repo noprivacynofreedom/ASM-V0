@@ -283,6 +283,7 @@ class TestInlineDiffCapture(unittest.TestCase):
 
 
 class TestLiveHttpEndpointsAndWrapper(unittest.TestCase):
+    @unittest.skip("needs a file that is not part of the public build")
     def test_live_api_cors_sse_harness_and_atlas_live_wrap(self):
         import server as srv_mod
         wrap_mod = _load_module("atlas_live_wrap_test", REPO_ROOT / "tools" / "atlas_live_wrap.py")

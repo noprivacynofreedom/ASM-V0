@@ -251,6 +251,94 @@ def update_feature(
         return feat
 
 
+DEFAULT_FEATURES = (
+    {
+        "title": "Google-Style Action History Cards & Live MCP Tool Traces",
+        "description": "Assistant replies render matte dark-graphite Action History cards with SVG icons, indented tool/thought steps, live keepalive streaming, and copyable trace IDs.",
+        "ticks": ["Send a chat message and verify Action History card renders", "Verify MCP tool calls show indented rows + green checkmarks", "Reload chat and verify Action History persists"],
+    },
+    {
+        "title": "Model Streaming & MCP Keepalive (No Idle Timeouts)",
+        "description": "Local models (coder / mentor / assist / tasks) stream SSE keepalives during slow loads or tool rounds and surface clear errors instead of empty bubbles.",
+        "ticks": ["Send a prompt to coder or mentor and receive full reply", "Verify no blank assistant bubble on upstream error"],
+    },
+    {
+        "title": "Atlas CTF Tab (Nightmare.zip, ELF/Checksec, Tooling Lab, /swarm)",
+        "description": "Dedicated CTF tab in the desktop bar with Nightmare.zip Archive Explorer, ELF/Strings/Hex inspector, Curriculum, Stack Visualizer, Tooling Lab, and /swarm sync on port 8090.",
+        "ticks": ["Open CTF tab from top bar", "Inspect starter Nightmare.zip ELF/Strings/Hex", "Test cyclic pattern offset (0x6161616b -> 40) & p64 packer"],
+    },
+    {
+        "title": "Firebase Auth & RBAC (Player / Organizer / Admin)",
+        "description": "Firebase Auth sign-in (Google redirect fallback + Email/Password) with Firestore RBAC rules for Player, Organizer, and Admin roles.",
+        "ticks": ["Sign in without popup-blocked crash", "Verify operator profile & role assignment"],
+    },
+    {
+        "title": "Conduit Orchestration Dashboard",
+        "description": "CONDUIT tab in top bar with Overview, Workstreams, Rollout Pipeline, Swarm Board, and local backend persistence at /api/conduit/*.",
+        "ticks": ["Open CONDUIT tab and verify clean dark Tailwind layout", "Confirm workstream commit/conflict & DEVLOG sync persist"],
+    },
+    {
+        "title": "Agent Workflows & Multi-Session Coordination (/skills & /swarm)",
+        "description": "WORKFLOWS tab reading live AGENTS.md, /skills/*.md playbooks, /swarm/BOARD.md locks, and /swarm/HANDOFFS.md.",
+        "ticks": ["Open WORKFLOWS tab", "Inspect slash command composer and lock-conflict detector"],
+    },
+    {
+        "title": "Vertex AI & Dynamic Live Cloud Keys Panel",
+        "description": "Cloud Keys panel in chat settings supporting live key rotation, Vertex AI routing, and parallel swarm cloud offload.",
+        "ticks": ["Open Cloud Keys panel and verify masked status", "Test cloud:auto or cloud:gemini model selection"],
+    },
+    {
+        "title": "Hyperswarm Multi-Language Project Assembly",
+        "description": "Hyperswarm UI mode controls and multi-language project compiler (.py/.js/.ts/.rs/.html) with generated build/run scripts.",
+        "ticks": ["Run a /swarm task and verify swarm tree + output files"],
+    },
+    {
+        "title": "Normal Chat Send / Stop Button Fix",
+        "description": "Send and Stop buttons remain visible and switch cleanly while generating or stopping a normal chat message.",
+        "ticks": ["Verify Stop appears while generating and Send returns immediately on stop/finish"],
+    },
+    {
+        "title": "Test Suite Kanban & Black-to-Green Clickable Tile View",
+        "description": "Test Suite opens in-app (no blocked popup) with Kanban board and matte-black tiles that turn green on click with optional notes.",
+        "ticks": ["Open Test Suite from the TEST SUITE button left of LIVE", "Click a black tile to turn it green and save an optional note"],
+    },
+    {
+        "title": "NSIS Installer Path Fix & Build Script Flag Guide",
+        "description": "Fixed NSIS $OUTDIR/$INSTDIR mismatch (no Error opening file for writing), auto npm ci on lockfile change, and explicit HotSync/BuildExe/Fast-NSIS guidance.",
+        "ticks": ["Installer installs cleanly with zero write-error popups", "get_update.py and build-release.ps1 -Help print clear flag guidance"],
+    },
+)
+
+
+def seed_default_features(data_dir=None):
+    """Idempotently add any missing default features as 'queued' without overwriting existing items."""
+    with _STORE_LOCK:
+        state = load_suite(data_dir)
+        existing_titles = {str(f.get("title") or "").strip().lower() for f in state["features"]}
+        added = []
+        now = _now_iso()
+        for spec in DEFAULT_FEATURES:
+            title = spec["title"].strip()
+            if title.lower() in existing_titles:
+                continue
+            item = {
+                "id": _new_id("feat"),
+                "title": title,
+                "description": spec.get("description", ""),
+                "status": "queued",
+                "ticks": _normalize_ticks(spec.get("ticks") or []),
+                "feedback": [],
+                "created_at": now,
+                "updated_at": now,
+            }
+            state["features"].append(item)
+            existing_titles.add(title.lower())
+            added.append(item)
+        if added:
+            save_suite(state, data_dir)
+    return {"added": len(added), "total": len(state["features"])}
+
+
 def delete_feature(data_dir=None, feature_id=""):
     fid = str(feature_id or "").strip()
     if not fid:

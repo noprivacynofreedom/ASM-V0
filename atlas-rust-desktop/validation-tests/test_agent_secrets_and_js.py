@@ -94,6 +94,7 @@ class ToolLoopTests(unittest.TestCase):
 
 
 class NightDevEnvironmentTests(unittest.TestCase):
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_night_dev_tests_get_no_keys(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"EXAMPLE_API_KEY": ENV_VALUE}):
             env = headless_dev._test_env(tmp)

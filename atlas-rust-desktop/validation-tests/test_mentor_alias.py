@@ -22,6 +22,7 @@ class MentorNameTests(unittest.TestCase):
             chain = llm._fallback_targets("cloud:auto", None)
         self.assertIn("mentor", chain)
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_headless_review_uses_mentor(self):
         self.assertEqual(headless_dev.DEFAULTS["review_model"], "mentor")
 

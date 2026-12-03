@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="atlasweb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -25,22 +25,6 @@
   --mono:ui-monospace,"Cascadia Code",Consolas,monospace;
   --sans:Inter,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;
   --radius:10px;
-}
-html[data-theme="dedsec"]{
-  --bg:#08080e;
-  --surface:#10101a;
-  --surface-raised:#171726;
-  --surface-hover:#1f1f33;
-  --line:rgba(103,232,249,.20);
-  --line-strong:rgba(103,232,249,.44);
-  --accent:#c084fc;
-  --accent-strong:#a855f7;
-  --cyan:#22d3ee;
-  --text:#eef2ff;
-  --muted:#94a3b8;
-  --ok:#34d399;
-  --warn:#fbbf24;
-  --bad:#fb7185;
 }
 *{box-sizing:border-box}
 *{scrollbar-width:thin;scrollbar-color:var(--accent-strong) var(--bg)}
@@ -132,6 +116,39 @@ button{cursor:pointer}
   overflow-x:auto;
   overflow-y:hidden;
 }
+
+/* Feature test tiles view: black when untested, click to turn vibrant green (tested) with optional notes. */
+.tiles{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:14px 18px;overflow:auto}
+.tiles[hidden]{display:none}
+.board[hidden]{display:none}
+.tile-add{display:flex;gap:8px}
+.tile-add input{flex:1 1 auto;background:var(--panel,var(--bg));border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);font:inherit}
+.tile-add input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.tile-hint{color:var(--muted);font-size:12px}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;align-content:start}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;border:1.5px solid #262936;border-radius:12px;background:#07080b;color:#eef2ff;padding:14px 14px 12px;cursor:pointer;text-align:left;font:inherit;min-height:118px;overflow-wrap:anywhere;transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .12s ease}
+.tile:hover{border-color:#4b5563;transform:translateY(-1px)}
+.tile:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.tile[data-status="queued"]{--bl-c:#9ca3af;background:#07080b;border-color:#262936}
+.tile[data-status="testing"]{--bl-c:#fbbf24;background:#161309;border-color:rgba(251,191,36,.55)}
+.tile[data-status="passed"]{--bl-c:#4ade80;background:linear-gradient(155deg,#0c2c1c,#071c12);border-color:#22c55e;box-shadow:0 0 0 1px rgba(34,197,94,.25),0 6px 20px rgba(34,197,94,.12)}
+.tile[data-status="failed"]{--bl-c:#fb7185;background:linear-gradient(155deg,#2b0f17,#1a0a0f);border-color:#f43f5e}
+.tile .tile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding-right:18px}
+.tile .tile-title{font-size:13.5px;font-weight:600;line-height:1.35;color:#f8fafc}
+.tile .tile-desc{font-size:11.5px;line-height:1.4;color:#94a3b8}
+.tile[data-status="passed"] .tile-desc{color:#bbf7d0}
+.tile .tile-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07)}
+.tile .tile-state{font:700 10.5px var(--mono);color:var(--bl-c);text-transform:uppercase;letter-spacing:.06em}
+.tile .tile-actions{display:flex;align-items:center;gap:5px}
+.tile .tile-mini-btn{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cbd5e1;border-radius:6px;padding:2px 7px;font:600 10px var(--mono);cursor:pointer}
+.tile .tile-mini-btn:hover{border-color:var(--cyan);color:#fff}
+.tile .tile-mini-btn.fail:hover{border-color:#f43f5e;color:#fda4af}
+.tile .tile-note-preview{font:11px/1.4 var(--mono);color:#cbd5e1;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:5px 7px}
+.tile .tile-note-form{display:flex;gap:5px;margin-top:2px}
+.tile .tile-note-form input{flex:1 1 auto;min-width:0;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:4px 7px;font:11.5px var(--mono);color:#fff}
+.tile .tile-del{position:absolute;right:8px;top:8px;border:0;background:transparent;color:#64748b;cursor:pointer;font-size:13px;line-height:1;padding:2px 5px;border-radius:4px}
+.tile .tile-del:hover{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tile-empty{color:var(--muted);padding:30px 0;grid-column:1/-1;text-align:center}
 
 .col{
   display:flex;
@@ -365,11 +382,168 @@ dialog h2{margin:0 0 12px;font:700 14px var(--mono);letter-spacing:.8px;text-tra
 @media (max-width:760px){
   .drawer{position:absolute;right:0;top:0;bottom:0;z-index:20;box-shadow:-8px 0 24px rgba(0,0,0,.55)}
 }
+/* Atlas Web theme: colours copied from the Atlas web app (hud.css, sidebar.css). Flat, square, mono. */
+html[data-theme="atlasweb"]{
+  --bg:#08070b;
+  --surface:#0b0a0f;
+  --surface-raised:#121019;
+  --surface-hover:#18131f;
+  --line:#26242c;
+  --line-strong:#403b4b;
+  --accent:#a76bce;
+  --accent-strong:#8347a9;
+  --cyan:#e9dcff;
+  --text:#e8e4f0;
+  --muted:#9e8fb0;
+  --ok:#199e70;
+  --warn:#c98500;
+  --bad:#d9534f;
+  --mono:"JetBrains Mono",Consolas,"Courier New",monospace;
+  --sans:"JetBrains Mono",Consolas,"Courier New",monospace;
+  --radius:0;
+}
+html[data-theme="atlasweb"] .shell{background:var(--bg)}
+html[data-theme="atlasweb"] *{border-radius:0!important;box-shadow:none!important}
+html[data-theme="atlasweb"] .brand-dot{border-radius:50%!important}
+html[data-theme="atlasweb"] .btn.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+html[data-theme="atlasweb"] .tile{border-width:1px;background:rgba(8,6,11,.92);border-color:var(--line);font-family:var(--mono)}
+html[data-theme="atlasweb"] .tile:hover{border-color:var(--accent);transform:none}
+html[data-theme="atlasweb"] .tile .tile-title{font:700 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+html[data-theme="atlasweb"] .tile .tile-desc{font:12px/1.5 var(--mono);color:#bdb6c9}
+html[data-theme="atlasweb"] .tile[data-status="queued"]{--bl-c:#9e8fb0;background:rgba(8,6,11,.92);border-color:var(--line)}
+html[data-theme="atlasweb"] .tile[data-status="testing"]{--bl-c:#c98500;background:#15110a;border-color:#c98500}
+html[data-theme="atlasweb"] .tile[data-status="passed"]{--bl-c:#3fcf8e;background:#0a1a14;border-color:#199e70}
+html[data-theme="atlasweb"] .tile[data-status="passed"] .tile-desc{color:#b9e6d2}
+html[data-theme="atlasweb"] .tile[data-status="failed"]{--bl-c:#ff8a84;background:#1c0d0d;border-color:#d9534f}
+html[data-theme="atlasweb"] .tile[data-status="failed"] .tile-desc{color:#f1c4c1}
+html[data-theme="atlasweb"] .tile .tile-mini-btn{background:var(--surface-raised);border-color:var(--line);color:var(--text)}
+
+/* Atlas Web sizes and spacing, copied from the web app: sidebar.css (.sidebar, .sb-brand, .sb-label, .sb-nav, and its last block "HUD style for the sidebar", which wins) and hud.css (.hud-card, .hud-text). */
+html[data-theme="atlasweb"] .side{padding:20px 14px 16px;gap:0;background:rgb(10,8,14);border-color:rgba(167,107,206,.28)}
+html[data-theme="atlasweb"] .side .brand{margin:0 12px 22px;padding:0;border-bottom:0}
+html[data-theme="atlasweb"] .side .brand h1{font:400 14px var(--mono);letter-spacing:3px}
+html[data-theme="atlasweb"] .side-label{margin:0 12px 10px;padding-top:14px;border-top:1px solid rgba(167,107,206,.28);font-size:11px;letter-spacing:2px;color:#aaaaaa}
+html[data-theme="atlasweb"] .side .actions{gap:4px;margin-bottom:18px}
+html[data-theme="atlasweb"] .side .actions .btn{padding:11px 14px;background:transparent;border:1px solid transparent;color:#aaaaaa;font:400 13px var(--mono);letter-spacing:.5px}
+html[data-theme="atlasweb"] .side .actions .btn:hover{border-color:rgba(167,107,206,.45);background:rgba(167,107,206,.08);color:#ffffff}
+html[data-theme="atlasweb"] .side .actions .btn:focus-visible{outline:2px solid #a76bce;outline-offset:-2px}
+html[data-theme="atlasweb"] .side .actions .btn[aria-pressed="true"],html[data-theme="atlasweb"] .side .actions .btn[aria-expanded="true"]{border:1px solid #a76bce;border-left-width:3px;background:rgba(167,107,206,.18);color:#ffffff}
+html[data-theme="atlasweb"] .side .actions .btn.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:#fff}
+html[data-theme="atlasweb"] .side .summary-pills{margin:0 12px;gap:4px}
+html[data-theme="atlasweb"] .tiles{padding:20px 24px;gap:14px}
+html[data-theme="atlasweb"] .tile-grid{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:12px}
+@media (max-width:1000px){html[data-theme="atlasweb"] .tile-grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}}
+html[data-theme="atlasweb"] .tile{padding:12px 14px;gap:8px}
+html[data-theme="atlasweb"] .tile .tile-title{font:700 14px var(--mono);letter-spacing:.5px}
+html[data-theme="atlasweb"] .tile .tile-mini-btn{padding:5px 10px;font:600 11px var(--mono);border:0;background:#13111a}
+html[data-theme="atlasweb"] .tile .tile-mini-btn:hover{background:#2a1a3d;color:#fff}
+html[data-theme="atlasweb"] .tile .tile-mini-btn:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+html[data-theme="atlasweb"] .tile-add input{padding:0 12px;height:36px;background:rgba(8,6,11,.92);font:13px var(--mono)}
+html[data-theme="atlasweb"] .tile-add .btn{height:36px;padding:0 14px}
+html[data-theme="atlasweb"] .tile-hint{font:11px/1.45 var(--mono)}
+
+/* Side menu (all themes): brand, menu buttons and totals sit in a left column. */
+.shell{flex-direction:row}
+.side{
+  flex:0 0 218px;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  padding:16px 12px;
+  overflow-y:auto;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+}
+.side .brand{padding:0 4px 10px;border-bottom:1px solid var(--line)}
+.side-label{margin:6px 4px 0;font:400 10px var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+.side .actions{flex-direction:column;align-items:stretch;gap:6px}
+.side .actions .btn{width:100%;text-align:left;padding:8px 10px;text-transform:uppercase;letter-spacing:1px}
+.side .btn[aria-pressed="true"],.side .btn[aria-expanded="true"]{border-color:var(--accent);background:var(--surface-hover)}
+.side .summary-pills{flex-direction:column;align-items:stretch}
+.tile[data-status="failed"] .tile-desc{color:#fecdd3}
+@media (max-width:760px){
+  .shell{flex-direction:column}
+  .side{flex:none;max-height:42vh;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+  .side .actions{flex-direction:row;flex-wrap:wrap}
+  .side .actions .btn{width:auto}
+  .side .summary-pills{flex-direction:row;flex-wrap:wrap}
+}
+
+/* Test rounds: a tab per round ("Test - <update name>"), a History tab, read-only closed rounds. */
+[hidden]{display:none!important}
+.stage{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.tabs{flex:0 0 auto;display:flex;gap:2px;padding:8px 18px 0;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--surface)}
+.tab{flex:0 0 auto;background:transparent;border:1px solid transparent;border-bottom:2px solid transparent;padding:8px 14px;font:600 12px var(--mono);letter-spacing:.4px;color:var(--muted);white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--text);background:var(--bg);border-color:var(--line-strong);border-bottom-color:var(--accent)}
+.tab .tab-n{margin-left:8px;color:#f5b041}
+.round-pane{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.round-scroll{position:relative;flex:1 1 auto;min-height:0;overflow:auto;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.round-scroll:focus-visible{outline-offset:-2px}
+.round-bar{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 18px;border-top:1px solid var(--line);background:var(--surface)}
+.round-bar input{flex:1 1 220px;min-width:0;background:var(--surface-raised);border:1px solid var(--line);padding:7px 9px;font:13px var(--mono)}
+.round-bar .tb-count{font:12px var(--mono);color:var(--muted)}
+.round-bar .tb-status{flex:1 1 100%;font:12px var(--mono);color:var(--muted)}
+.round-bar .tb-status.bad{color:#ff8a84}
+.tb-head h2{margin:0;font:700 15px var(--mono);letter-spacing:.6px}
+.tb-sub{font:12px var(--mono);color:var(--muted);margin-top:4px}
+.tb-help{margin:0;max-width:78ch;color:var(--muted);font-size:13px}
+.tb-area{display:flex;flex-direction:column;gap:8px}
+.tb-area h3{margin:0;display:flex;justify-content:space-between;font:700 12px var(--mono);letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:10px;align-content:start}
+.tb-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:10px 12px;border:1px solid var(--line);background:var(--surface-raised);overflow-wrap:anywhere}
+.tb-card[data-state="works"]{border-color:#199e70;background:#0a1a14}
+.tb-card[data-state="broken"]{border-color:#d9534f;background:#1c0d0d}
+.tb-card[data-state="passed"],.tb-card[data-state="covered"]{background:var(--surface)}
+.tb-card[data-state="not_ticked"]{border-color:#c98500}
+.tb-main{all:unset;box-sizing:border-box;display:grid;grid-template-columns:22px 1fr;gap:4px 10px;cursor:pointer;min-width:0}
+.tb-main:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.tb-tick{width:18px;height:18px;margin-top:2px;border:2px solid var(--line-strong);display:grid;place-items:center;font:12px var(--mono);color:transparent}
+.tb-card[data-state="works"] .tb-tick{border-color:#3fcf8e;background:#3fcf8e;color:#08070b}
+.tb-title{font-weight:700;font-size:13.5px}
+.tb-how{grid-column:2;color:var(--muted);font-size:12.5px}
+.tb-card.slim .tb-how{grid-column:auto}
+.tb-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:11px var(--mono)}
+.tb-chip{padding:2px 7px;border:1px solid var(--line-strong);color:var(--text)}
+.tb-chip.works,.tb-chip.passed{color:#3fcf8e;border-color:#199e70}
+.tb-chip.broken{color:#ff8a84;border-color:#d9534f}
+.tb-chip.not_ticked,.tb-chip.why{color:#f5b041;border-color:#c98500}
+.tb-chip.cov{color:#9fe0ee;border-color:#3d6f7a}
+.tb-line{font:11.5px var(--mono);color:var(--muted)}
+.tb-actions{display:flex;flex-wrap:wrap;gap:6px}
+.tb-btn{background:var(--surface);border:1px solid var(--line-strong);padding:4px 10px;font:600 11px var(--mono);color:var(--text)}
+.tb-btn:hover{border-color:var(--accent)}
+.tb-btn[aria-pressed="true"]{border-color:#d9534f;color:#ff8a84}
+.tb-note{width:100%;background:rgba(0,0,0,.4);border:1px solid var(--line-strong);padding:6px 8px;font:12px var(--mono);color:var(--text)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tb-group{border:1px solid var(--line);background:var(--surface)}
+.tb-group>summary{cursor:pointer;padding:10px 12px;font:700 12px var(--mono);letter-spacing:.8px;text-transform:uppercase}
+.tb-group[open]>summary{border-bottom:1px solid var(--line)}
+.tb-group .tb-body{padding:12px;display:flex;flex-direction:column;gap:12px}
+.tb-empty{padding:18px;border:1px dashed var(--line-strong);color:var(--muted);font:12px var(--mono)}
+.tb-scroller{overflow:auto;border:1px solid var(--line);max-width:100%}
+.tb-scroller:focus-visible{outline-offset:-2px}
+.tb-matrix{border-collapse:collapse;font:12px var(--mono);min-width:100%}
+.tb-matrix th,.tb-matrix td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.tb-matrix thead th{position:sticky;top:0;background:var(--surface-raised);z-index:1;font-weight:700}
+.tb-matrix th[scope="row"]{position:sticky;left:0;background:var(--surface);min-width:190px;max-width:260px;font-weight:600;z-index:1}
+.tb-matrix thead th:first-child{left:0;z-index:2}
+.tb-matrix .area-row th{background:var(--surface-raised);color:var(--muted);text-transform:uppercase;letter-spacing:.8px}
+.tb-matrix td{white-space:nowrap}
+.tb-matrix td.works,.tb-matrix td.passed{color:#3fcf8e}
+.tb-matrix td.broken{color:#ff8a84}
+.tb-matrix td.not_ticked,.tb-matrix td.untested{color:#f5b041}
+.tb-matrix td.none{color:var(--muted)}
+.tb-matrix small{display:block;color:var(--muted);white-space:normal;max-width:200px}
+.tb-subs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font:12px var(--mono)}
+.tb-subs li{padding:6px 8px;border:1px solid var(--line)}
+@media (max-width:760px){.tabs{padding:6px 12px 0}.round-scroll{padding:12px}.round-bar{padding:8px 12px;max-height:34vh;overflow:auto}body[data-tab="round"] .side-totals{display:none}}
 </style>
 </head>
 <body>
 <div class="shell">
-  <header class="topbar">
+  <aside class="side" aria-label="Test suite menu">
     <div class="brand">
       <span class="brand-dot" aria-hidden="true"></span>
       <div>
@@ -377,17 +551,23 @@ dialog h2{margin:0 0 12px;font:700 14px var(--mono);letter-spacing:.8px;text-tra
         <div class="sub" id="statusLine">Loading suite…</div>
       </div>
     </div>
-    <div class="summary-pills" id="summaryPills"></div>
-    <div class="actions">
-      <button type="button" class="btn primary" id="addFeatureBtn">+ Add Feature</button>
-      <button type="button" class="btn" id="logRunBtn">+ Log Run</button>
-      <button type="button" class="btn" id="drawerToggleBtn" aria-expanded="false">Run History</button>
-      <button type="button" class="btn" id="themeBtn" title="Toggle Optik Dark / DedSec Dark">Theme</button>
+    <div class="side-label" id="menuLabel">Menu</div>
+    <nav class="actions" aria-labelledby="menuLabel">
+      <button type="button" class="btn feat-only" id="viewToggleBtn" aria-pressed="true" title="Switch between the Kanban board and the clickable feature tiles">Board view</button>
+      <button type="button" class="btn feat-only" id="seedFeaturesBtn" title="Add any newly integrated Atlas features that are not yet on the board">Sync Latest Features</button>
+      <button type="button" class="btn feat-only primary" id="addFeatureBtn">+ Add Feature</button>
+      <button type="button" class="btn feat-only" id="logRunBtn">+ Log Run</button>
+      <button type="button" class="btn feat-only" id="drawerToggleBtn" aria-expanded="false">Run History</button>
+      <button type="button" class="btn" id="qualityBoardBtn" title="Close the Test Suite and open the Quality Board (peer reviews, model benchmarks)">Quality Board</button>
       <button type="button" class="btn" id="refreshBtn">Refresh</button>
-    </div>
-  </header>
+    </nav>
+    <div class="side-label side-totals">Totals</div>
+    <div class="summary-pills side-totals" id="summaryPills"></div>
+  </aside>
 
-  <div class="main-area">
+  <div class="stage">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Test suite views"></div>
+  <div class="main-area" id="featuresArea">
     <main class="board" id="board" aria-label="Test suite Kanban board">
       <section class="col" data-status="queued">
         <div class="col-head"><span>Queued</span><span class="col-count" id="count-queued">0</span></div>
@@ -406,6 +586,14 @@ dialog h2{margin:0 0 12px;font:700 14px var(--mono);letter-spacing:.8px;text-tra
         <div class="col-body" id="col-failed"></div>
       </section>
     </main>
+    <main class="tiles" id="tiles" aria-label="Bug tiles" hidden>
+      <form id="tileAddForm" class="tile-add">
+        <input id="tileAddInput" type="text" maxlength="200" placeholder="Type a bug or test, press Enter to add a tile" aria-label="New bug tile">
+        <button type="submit" class="btn primary">Add</button>
+      </form>
+      <div class="tile-hint"><b>Left click</b> = green (tested). <b>Right click</b> = red (needs fix). Same click again = back to untested. Keys on a focused tile: <b>Enter</b> = green, <b>F</b> = red. <b>+ Note</b> adds a test note.</div>
+      <div class="tile-grid" id="tileGrid"></div>
+    </main>
 
     <aside class="drawer" id="runDrawer" hidden aria-label="Launch and run history">
       <div class="drawer-head">
@@ -414,6 +602,11 @@ dialog h2{margin:0 0 12px;font:700 14px var(--mono);letter-spacing:.8px;text-tra
       </div>
       <div class="drawer-body" id="runList"></div>
     </aside>
+  </div>
+  <section class="round-pane" id="roundPane" role="tabpanel" aria-label="Test round" hidden>
+    <div class="round-scroll" id="roundScroll" tabindex="-1"></div>
+    <div class="round-bar" id="roundBar" hidden></div>
+  </section>
   </div>
 </div>
 
@@ -475,24 +668,99 @@ dialog h2{margin:0 0 12px;font:700 14px var(--mono);letter-spacing:.8px;text-tra
 </dialog>
 
 <script>
-const THEME_KEY = "atlasUiTheme";
-function applyTheme(raw) {
-  const theme = raw === "dedsec" ? "dedsec" : "optik";
-  if (theme === "dedsec") document.documentElement.setAttribute("data-theme", "dedsec");
-  else document.documentElement.removeAttribute("data-theme");
-  document.getElementById("themeBtn").textContent = theme === "dedsec" ? "DedSec Dark" : "Optik Dark";
-}
-applyTheme(localStorage.getItem(THEME_KEY));
-window.addEventListener("storage", (e) => {
-  if (e.key === THEME_KEY) applyTheme(e.newValue);
+// Atlas Web is the only Test Suite theme. A saved Optik or DedSec choice is ignored.
+document.documentElement.setAttribute("data-theme", "atlasweb");
+
+// Quality Board lives in the chat page. In the desktop overlay the app closes this panel and opens it;
+// opened on its own, go to the chat page with #quality.
+document.getElementById("qualityBoardBtn").addEventListener("click", () => {
+  if (window.parent !== window) {
+    window.parent.postMessage({ type: "atlas:open-quality-board", version: 1 }, "*");
+  } else {
+    window.location.href = "/#quality";
+  }
 });
-document.getElementById("themeBtn").addEventListener("click", () => {
-  const next = localStorage.getItem(THEME_KEY) === "dedsec" ? "optik" : "dedsec";
-  localStorage.setItem(THEME_KEY, next);
-  applyTheme(next);
+
+// Drafts: text typed but not yet added is saved as you type, so it survives closing the panel or the app.
+const DRAFT_KEY = "atlasTestSuiteDrafts";
+let drafts = {};
+try { drafts = JSON.parse(localStorage.getItem(DRAFT_KEY) || "{}") || {}; } catch { drafts = {}; }
+function getDraft(k) { return typeof drafts[k] === "string" ? drafts[k] : ""; }
+function setDraft(k, v) {
+  if (v) drafts[k] = String(v).slice(0, 4000); else delete drafts[k];
+  try { localStorage.setItem(DRAFT_KEY, JSON.stringify(drafts)); } catch {}
+}
+const DRAFT_FIELDS = ["tileAddInput", "featTitle", "featDesc", "runSummary"];
+function restoreDrafts() {
+  for (const id of DRAFT_FIELDS) {
+    const el = document.getElementById(id);
+    if (el && !el.value) el.value = getDraft("field:" + id);
+  }
+}
+document.addEventListener("input", (e) => {
+  const el = e.target;
+  if (!el || !("value" in el)) return;
+  if (el.dataset && el.dataset.draftNote) setDraft("note:" + el.dataset.draftNote, el.value);
+  else if (DRAFT_FIELDS.includes(el.id)) setDraft("field:" + el.id, el.value);
+});
+document.addEventListener("DOMContentLoaded", restoreDrafts);
+// Inside the desktop overlay: Esc (with no dialog open) asks the app to close the panel.
+document.addEventListener("keydown", (e) => {
+  if (window.parent === window) return;
+  if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
+    window.parent.postMessage({ type: "atlas:close-test-suite", version: 1 }, "*");
+  } else if (e.ctrlKey && e.shiftKey && (e.key === "T" || e.key === "t")) {
+    e.preventDefault();
+    window.parent.postMessage({ type: "atlas:toggle-test-suite", version: 1 }, "*");
+  }
 });
 
 const COLUMNS = ["queued", "testing", "passed", "failed"];
+const STATE_LABEL = { queued: "Untested", testing: "Testing", passed: "Tested ✓", failed: "Needs Fix" };
+const NEXT_STATE = { queued: "passed", testing: "passed", passed: "queued", failed: "passed" };
+const NEXT_FAIL_STATE = { queued: "failed", testing: "failed", passed: "failed", failed: "queued" };
+const VIEW_KEY = "atlasTestSuiteView";
+let tilesView = localStorage.getItem(VIEW_KEY) !== "board";
+const openNoteTiles = new Set();
+let autoSeededOnce = false;
+
+function renderTiles(features) {
+  const grid = document.getElementById("tileGrid");
+  if (!grid) return;
+  if (!features.length) { grid.innerHTML = `<div class="tile-empty">No tiles yet. Click <b>Sync Latest Features</b> above or type a feature and press Enter.</div>`; return; }
+  grid.innerHTML = features.map((f) => {
+    const st = COLUMNS.includes(f.status) ? f.status : "queued";
+    const fb = Array.isArray(f.feedback) ? f.feedback : [];
+    const latestNote = fb.length ? fb[fb.length - 1].note : "";
+    const noteOpen = openNoteTiles.has(f.id);
+    return `<div class="tile" role="button" tabindex="0" data-tile-fid="${esc(f.id)}" data-status="${esc(st)}" aria-label="${esc((f.title || "(untitled)") + ". " + STATE_LABEL[st] + ". Enter marks tested, F marks needs fix.")}" title="Left click: ${st === "passed" ? "untested" : "tested (green)"}. Right click: ${st === "failed" ? "untested" : "needs fix (red)"}.">
+      <button type="button" class="tile-del" data-del-fid="${esc(f.id)}" aria-label="Remove tile" title="Remove">✕</button>
+      <div class="tile-head">
+        <div class="tile-title">${esc(f.title || "(untitled)")}</div>
+      </div>
+      ${f.description ? `<div class="tile-desc">${esc(f.description)}</div>` : ""}
+      ${latestNote ? `<div class="tile-note-preview">Note: ${esc(latestNote)}</div>` : ""}
+      ${noteOpen ? `<form class="tile-note-form" data-note-form-fid="${esc(f.id)}"><input type="text" placeholder="Optional test note…" aria-label="Optional test note" data-draft-note="${esc(f.id)}" value="${esc(getDraft("note:" + f.id))}"><button type="submit" class="tile-mini-btn">Save</button></form>` : ""}
+      <div class="tile-foot">
+        <span class="tile-state">${esc(STATE_LABEL[st])}</span>
+        <span class="tile-actions">
+          <button type="button" class="tile-mini-btn" data-note-toggle-fid="${esc(f.id)}">${noteOpen ? "Hide note" : (latestNote ? "+ Note" : "+ Note")}</button>
+          <button type="button" class="tile-mini-btn fail" data-fail-fid="${esc(f.id)}" title="Mark Needs Fix (red)">${st === "failed" ? "Reset" : "Fail"}</button>
+        </span>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function setTilesView(on) {
+  tilesView = on;
+  localStorage.setItem(VIEW_KEY, on ? "tiles" : "board");
+  document.getElementById("board").hidden = on;
+  document.getElementById("tiles").hidden = !on;
+  const b = document.getElementById("viewToggleBtn");
+  b.textContent = on ? "Board view" : "Tiles view";
+  b.setAttribute("aria-pressed", String(on));
+}
 let suiteState = { counts: {}, features: [], runs: [] };
 
 function esc(s) {
@@ -516,6 +784,11 @@ async function loadSuite() {
     const r = await fetch("/api/test-suite?run_limit=40");
     const data = await r.json();
     if (!r.ok || !data.ok) throw new Error(data.error || "Failed to load");
+    if ((!data.features || !data.features.length) && !autoSeededOnce) {
+      autoSeededOnce = true;
+      await apiPost({ action: "seed_defaults" });
+      return loadSuite();
+    }
     suiteState = data;
     render();
     statusEl.textContent = `Updated ${new Date(data.updated_at || Date.now()).toLocaleTimeString()}`;
@@ -535,7 +808,7 @@ function render() {
       if (t.done) doneTicks++;
     }
   }
-  document.getElementById("summaryPills").innerHTML = [
+  if (activeTab === "features") document.getElementById("summaryPills").innerHTML = [
     `<span class="pill">Queued <b>${counts.queued || 0}</b></span>`,
     `<span class="pill warn">Testing <b>${counts.testing || 0}</b></span>`,
     `<span class="pill ok">Passed <b>${counts.passed || 0}</b></span>`,
@@ -553,6 +826,8 @@ function render() {
     }
     body.innerHTML = list.map(renderCard).join("");
   }
+
+  renderTiles(features);
 
   const runs = suiteState.runs || [];
   const runList = document.getElementById("runList");
@@ -677,6 +952,87 @@ document.getElementById("drawerCloseBtn").addEventListener("click", () => toggle
 document.getElementById("refreshBtn").addEventListener("click", loadSuite);
 
 const addDlg = document.getElementById("addDlg");
+document.getElementById("viewToggleBtn").addEventListener("click", () => setTilesView(!tilesView));
+document.getElementById("seedFeaturesBtn").addEventListener("click", async () => {
+  await apiPost({ action: "seed_defaults" });
+  await loadSuite();
+});
+const tileGrid = document.getElementById("tileGrid");
+tileGrid.addEventListener("click", async (e) => {
+  if (e.target.closest(".tile-note-form")) { e.stopPropagation(); return; }
+  const del = e.target.closest("[data-del-fid]");
+  if (del) { e.stopPropagation(); if (confirm("Remove this tile?")) { await apiPost({ action: "delete", feature_id: del.dataset.delFid }); await loadSuite(); } return; }
+  const noteToggle = e.target.closest("[data-note-toggle-fid]");
+  if (noteToggle) {
+    e.stopPropagation();
+    const fid = noteToggle.dataset.noteToggleFid;
+    if (openNoteTiles.has(fid)) openNoteTiles.delete(fid); else openNoteTiles.add(fid);
+    renderTiles(suiteState.features || []);
+    const inp = tileGrid.querySelector(`form[data-note-form-fid="${fid}"] input`);
+    if (inp) inp.focus();
+    return;
+  }
+  const failBtn = e.target.closest("[data-fail-fid]");
+  if (failBtn) {
+    e.stopPropagation();
+    const tile = failBtn.closest("[data-tile-fid]");
+    const next = tile && tile.dataset.status === "failed" ? "queued" : "failed";
+    await apiPost({ action: "update", feature_id: failBtn.dataset.failFid, status: next });
+    await loadSuite();
+    return;
+  }
+  const tile = e.target.closest("[data-tile-fid]");
+  if (!tile) return;
+  const next = NEXT_STATE[tile.dataset.status] || "passed";
+  tile.dataset.status = next;
+  await apiPost({ action: "update", feature_id: tile.dataset.tileFid, status: next });
+  await loadSuite();
+});
+tileGrid.addEventListener("keydown", async (e) => {
+  if (e.target.closest("input,button,form")) return;
+  const isFail = e.key === "f" || e.key === "F";
+  if (e.key !== "Enter" && e.key !== " " && !isFail) return;
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const tile = e.target.closest("[data-tile-fid]");
+  if (!tile) return;
+  e.preventDefault();
+  const next = (isFail ? NEXT_FAIL_STATE : NEXT_STATE)[tile.dataset.status] || (isFail ? "failed" : "passed");
+  tile.dataset.status = next;
+  await apiPost({ action: "update", feature_id: tile.dataset.tileFid, status: next });
+  await loadSuite();
+});
+tileGrid.addEventListener("submit", async (e) => {
+  const form = e.target.closest("form[data-note-form-fid]");
+  if (!form) return;
+  e.preventDefault();
+  e.stopPropagation();
+  const inp = form.querySelector("input");
+  const note = (inp && inp.value || "").trim();
+  if (!note) return;
+  const fid = form.dataset.noteFormFid;
+  await apiPost({ action: "update", feature_id: fid, feedback: note, author: "user" });
+  setDraft("note:" + fid, "");
+  openNoteTiles.delete(fid);
+  await loadSuite();
+});
+tileGrid.addEventListener("contextmenu", async (e) => {
+  if (e.target.closest("input,textarea")) return;
+  const tile = e.target.closest("[data-tile-fid]"); if (!tile) return;
+  e.preventDefault();
+  const next = NEXT_FAIL_STATE[tile.dataset.status] || "failed";
+  tile.dataset.status = next;
+  await apiPost({ action: "update", feature_id: tile.dataset.tileFid, status: next });
+  await loadSuite();
+});
+document.getElementById("tileAddForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const input = document.getElementById("tileAddInput");
+  const title = input.value.trim(); if (!title) return;
+  input.value = ""; setDraft("field:tileAddInput", "");
+  await apiPost({ action: "add", title, status: "queued" });
+  await loadSuite();
+  input.focus();
+});
 document.getElementById("addFeatureBtn").addEventListener("click", () => addDlg.showModal());
 document.getElementById("addCancel").addEventListener("click", () => addDlg.close());
 document.getElementById("addForm").addEventListener("submit", async (e) => {
@@ -690,6 +1046,7 @@ document.getElementById("addForm").addEventListener("submit", async (e) => {
     ticks,
   });
   e.target.reset();
+  setDraft("field:featTitle", ""); setDraft("field:featDesc", "");
   addDlg.close();
   await loadSuite();
 });
@@ -706,11 +1063,312 @@ document.getElementById("runForm").addEventListener("submit", async (e) => {
     summary: document.getElementById("runSummary").value.trim(),
   });
   document.getElementById("runSummary").value = "";
+  setDraft("field:runSummary", "");
   runDlg.close();
   await loadSuite();
 });
 
+// ---- Test rounds: one tab per round ("Test - <update name>"), plus History. Server: testboard/ + /api/testboard. ----
+const $ = (id) => document.getElementById(id);
+const TAB_KEY = "atlasTestSuiteTab", SEEN_KEY = "atlasTestSuiteSeenRound";
+const WHY = { new: "New", changed: "Changed since it passed", broken: "Broken last time", untested: "Not tried last time", not_ticked: "Failed or not tried last time" };
+const WORD = { works: "Works", broken: "Broken", untested: "Untested", passed: "Passed before", covered: "Covered by tests", not_ticked: "Failed or not tried" };
+const MARK = { works: "✓", broken: "✕", untested: "○", passed: "✓", covered: "⚙", not_ticked: "?" };
+let tb = null, tbError = "", activeTab = "features", pendingFocus = "";
+const openGroups = new Set();
+const intent = new Map();
+let tbQueue = Promise.resolve(), tbPending = 0, noteTimer = 0;
+
+const openRound = () => (tb && tb.rounds.find((r) => r.id === tb.open_round)) || null;
+const roundOf = (tabId) => (tb && tb.rounds.find((r) => "round:" + r.id === tabId)) || null;
+const cardOf = (r, cid) => (r && r.cards.find((c) => c.id === cid)) || null;
+const asked = (r) => r.cards.filter((c) => c.group === "ask");
+const toTest = (r) => asked(r).filter((c) => c.state === "untested").length;
+function byArea(cards) {
+  const m = new Map();
+  for (const c of cards) { if (!m.has(c.area)) m.set(c.area, []); m.get(c.area).push(c); }
+  return [...m];
+}
+function setStatus(text, bad) {
+  const el = $("tbStatus");
+  if (el) { el.textContent = text; el.classList.toggle("bad", !!bad); }
+}
+
+async function loadBoard() {
+  try {
+    const r = await fetch("/api/testboard");
+    const data = await r.json();
+    if (!r.ok || !data.ok) throw new Error(data.error || "Failed to load");
+    tb = data; tbError = "";
+    let seen = ""; try { seen = localStorage.getItem(SEEN_KEY) || ""; } catch {}
+    if (tb.open_round && tb.open_round !== seen) {
+      try { localStorage.setItem(SEEN_KEY, tb.open_round); localStorage.setItem(TAB_KEY, "round:" + tb.open_round); } catch {}
+    }
+  } catch (err) { tb = null; tbError = "Test rounds: " + err.message; }
+  let want = "features"; try { want = localStorage.getItem(TAB_KEY) || "features"; } catch {}
+  activeTab = tabList().some((t) => t.id === want) ? want : "features";
+  renderAll(true);
+}
+
+function tabList() {
+  const tabs = [{ id: "features", label: "Feature board" }];
+  if (tb) for (const r of tb.rounds.slice().reverse()) tabs.push({ id: "round:" + r.id, label: "Test - " + r.name, n: r.open ? toTest(r) : 0 });
+  tabs.push({ id: "history", label: "History" });
+  return tabs;
+}
+
+function renderTabs() {
+  $("tabs").innerHTML = tabList().map((t) => `<button type="button" role="tab" class="tab" id="tab-${esc(t.id)}" data-tab="${esc(t.id)}" aria-selected="${t.id === activeTab}" aria-controls="${t.id === "features" ? "featuresArea" : "roundPane"}" tabindex="${t.id === activeTab ? 0 : -1}">${esc(t.label)}${t.n ? `<span class="tab-n" title="Left to test">${t.n}</span>` : ""}</button>`).join("");
+}
+
+function selectTab(id, focus) {
+  activeTab = id;
+  try { localStorage.setItem(TAB_KEY, id); } catch {}
+  renderAll(true);
+  if (focus) { const t = $("tabs").querySelector(`[data-tab="${CSS.escape(id)}"]`); if (t) t.focus(); }
+}
+
+function renderAll(resetScroll) {
+  renderTabs();
+  const feat = activeTab === "features";
+  $("featuresArea").hidden = !feat;
+  $("roundPane").hidden = feat;
+  $("roundPane").setAttribute("aria-labelledby", "tab-" + activeTab);
+  document.body.dataset.tab = feat ? "features" : "round";
+  document.querySelectorAll(".feat-only").forEach((b) => { b.hidden = !feat; });
+  if (feat) { if (suiteState) render(); return; }
+  renderPane(resetScroll);
+}
+
+function pills(r) {
+  const c = r.counts;
+  $("summaryPills").innerHTML = [
+    `<span class="pill ok">Works <b>${c.works || 0}</b></span>`,
+    `<span class="pill bad">Broken <b>${c.broken || 0}</b></span>`,
+    `<span class="pill warn">Untested <b>${(c.untested || 0) + (c.not_ticked || 0)}</b></span>`,
+    `<span class="pill cyan">Passed before <b>${c.passed || 0}</b></span>`,
+    `<span class="pill">Covered by tests <b>${c.covered || 0}</b></span>`,
+  ].join("");
+}
+
+// ---- card html ----
+function covLine(c) {
+  const cov = c.coverage;
+  if (!cov) return { chip: "", line: "" };
+  const names = cov.tests.map((t) => t.split("/").pop());
+  const chip = cov.level === "full" ? "Automated tests: full" : cov.level === "part" ? "Automated tests: part" : "No automated tests";
+  return { chip: `<span class="tb-chip cov">${esc(chip)}</span>`,
+    line: (names.length ? `<div class="tb-line">Tests: ${esc(names.join(", "))}</div>` : "") +
+      (cov.left_by_hand ? `<div class="tb-line">Still by hand: ${esc(cov.left_by_hand)}</div>` : "") };
+}
+function askCard(c) {
+  const cv = covLine(c);
+  const why = WHY[c.why] ? `<span class="tb-chip why">${esc(WHY[c.why])}</span>` : "";
+  const hid = "tbhow-" + esc(c.id);
+  return `<article class="tb-card" data-state="${esc(c.state)}" data-cid="${esc(c.id)}">
+    <button type="button" class="tb-main" data-act="works" data-cid="${esc(c.id)}" data-fk="main:${esc(c.id)}" aria-pressed="${c.state === "works"}" aria-describedby="${hid}">
+      <span class="tb-tick" aria-hidden="true">✓</span><span class="tb-title">${esc(c.title)}</span><span class="tb-how" id="${hid}">${esc(c.how)}</span></button>
+    <div class="tb-meta"><span class="tb-chip ${esc(c.state)}">${MARK[c.state] || ""} ${esc(WORD[c.state] || c.state)}</span>${why}${cv.chip}</div>
+    ${cv.line}
+    <div class="tb-actions"><button type="button" class="tb-btn" data-act="broken" data-cid="${esc(c.id)}" data-fk="broken:${esc(c.id)}" aria-pressed="${c.state === "broken"}" aria-label="Broken: ${esc(c.title)}">Broken</button>${c.can_clear ? `<button type="button" class="tb-btn" data-act="clear" data-cid="${esc(c.id)}" data-fk="clear:${esc(c.id)}">${c.coverage && c.coverage.level === "full" ? "Back to covered by tests" : "Keep earlier pass"}</button>` : ""}</div>
+    ${c.state === "broken" ? `<label class="sr-only" for="tbn-${esc(c.id)}">What broke in: ${esc(c.title)}</label><input class="tb-note" id="tbn-${esc(c.id)}" data-note="${esc(c.id)}" data-fk="note:${esc(c.id)}" maxlength="300" value="${esc(c.note)}" placeholder="What broke? A few words.">` : ""}
+  </article>`;
+}
+function restCard(c) {
+  const cv = covLine(c);
+  const passed = c.state === "passed";
+  return `<article class="tb-card slim" data-state="${esc(c.state)}" data-cid="${esc(c.id)}">
+    <div class="tb-title">${esc(c.title)}</div><div class="tb-how">${esc(c.how)}</div>
+    <div class="tb-meta"><span class="tb-chip ${passed ? "passed" : "cov"}">${passed ? `✓ Passed on build ${esc(c.passed_build)}` : "⚙ Covered by automated tests"}</span>${passed ? cv.chip : ""}</div>${cv.line}
+    <div class="tb-actions"><button type="button" class="tb-btn" data-act="untested" data-cid="${esc(c.id)}" data-fk="main:${esc(c.id)}">${passed ? "Test again" : "Test anyway"}</button></div>
+  </article>`;
+}
+function doneCard(c) {
+  return `<article class="tb-card slim" data-state="${esc(c.state)}"><div class="tb-title">${esc(c.title)}</div>
+    <div class="tb-meta"><span class="tb-chip ${esc(c.state)}">${MARK[c.state] || ""} ${esc(WORD[c.state] || c.state)}${c.state === "passed" ? " (" + esc(c.passed_build) + ")" : ""}</span></div>${c.note ? `<div class="tb-line">${esc(c.note)}</div>` : ""}</article>`;
+}
+const areas = (cards, fn) => byArea(cards).map(([a, list]) => `<section class="tb-area"><h3><span>${esc(a)}</span><span>${list.length}</span></h3><div class="tb-grid">${list.map(fn).join("")}</div></section>`).join("");
+
+function groupHtml(key, title, cards) {
+  if (!cards.length) return "";
+  return `<details class="tb-group" data-group="${key}" ${openGroups.has(key) ? "open" : ""}><summary>${esc(title)} (${cards.length})</summary><div class="tb-body">${areas(cards, restCard)}</div></details>`;
+}
+
+function roundHtml(r) {
+  const head = `<div class="tb-head"><h2>Test - ${esc(r.name)}</h2><div class="tb-sub">Build ${esc(r.build)} · ${esc(r.date)}${r.open ? "" : " · closed"}</div></div>`;
+  if (!r.open) {
+    const note = r.recorded ? "This round was run before this board existed. A card that was not ticked failed or was not tried, and nobody can tell which." : "This round is closed. It is kept as it was.";
+    return head + `<p class="tb-help">${esc(note)}</p>` + areas(r.cards, doneCard);
+  }
+  const ask = asked(r), passed = r.cards.filter((c) => c.group === "passed"), covered = r.cards.filter((c) => c.group === "covered");
+  return head + `<p class="tb-sub">${toTest(r)} left to test · ${passed.length} already passed · ${covered.length} covered by automated tests${tb.coverage_loaded ? "" : " (no coverage list shipped)"}</p>
+    <p class="tb-help">Click a card when it works. Press Broken when it fails and say what you saw. Leave a card alone when you did not try it: it stays Untested and is asked again next round. Press F on a focused card to mark it broken.</p>
+    ${ask.length ? areas(ask, askCard) : `<div class="tb-empty">Nothing is asked this round. Every card is passed or covered by automated tests. Open the groups below to test one again.</div>`}
+    ${groupHtml("passed", "Already passed", passed)}${groupHtml("covered", "Covered by automated tests", covered)}`;
+}
+
+function cell(c) {
+  if (!c) return `<td class="none">–</td>`;
+  const label = c.state === "passed" ? "Passed before" : WORD[c.state] || c.state;
+  return `<td class="${esc(c.state)}">${MARK[c.state] || ""} ${esc(label)}${c.note ? `<small>${esc(c.note)}</small>` : ""}</td>`;
+}
+function historyHtml() {
+  if (!tb) return `<div class="tb-empty">No rounds to show.</div>`;
+  const rounds = tb.rounds, rows = [], seen = new Set();
+  for (const r of rounds) for (const c of r.cards) if (!seen.has(c.id)) { seen.add(c.id); rows.push(c); }
+  let body = "";
+  for (const [area, list] of byArea(rows)) {
+    body += `<tr class="area-row"><th scope="colgroup" colspan="${rounds.length + 1}">${esc(area)}</th></tr>`;
+    for (const c of list) body += `<tr><th scope="row">${esc(c.title)}</th>${rounds.map((r) => cell(cardOf(r, c.id))).join("")}</tr>`;
+  }
+  const subs = tb.submissions.slice().reverse().map((s) => `<li><b>Test - ${esc(s.name)}</b> (build ${esc(s.build)}) · ${esc(new Date(s.submitted_at).toLocaleString())} · ${s.counts.works} works, ${s.counts.broken} broken, ${s.counts.untested} untested${s.note ? ` · ${esc(s.note)}` : ""}</li>`).join("");
+  return `<div class="tb-head"><h2>History</h2><div class="tb-sub">Every card, round by round. A pass carries forward until the card changes.</div></div>
+    <div class="tb-actions"><button type="button" class="tb-btn" data-export="1">Export a copy</button><span class="tb-line" id="tbExported" role="status"></span></div>
+    <div class="tb-scroller" tabindex="0" role="region" aria-label="Card state per build. Scrolls sideways."><table class="tb-matrix"><thead><tr><th scope="col">Card</th>${rounds.map((r) => `<th scope="col">Test - ${esc(r.name)}<small>${esc(r.build)} · ${esc(r.date)}</small></th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+    <section class="tb-area"><h3><span>Submitted</span><span>${tb.submissions.length}</span></h3>${subs ? `<ul class="tb-subs">${subs}</ul>` : `<div class="tb-empty">Nothing submitted from this app yet.</div>`}</section>
+    <p class="tb-line">The latest submitted round as JSON: <a href="/api/testboard/latest" target="_blank" rel="noopener">/api/testboard/latest</a></p>`;
+}
+
+function barHtml(r) {
+  const c = r.counts;
+  return `<span class="tb-count" id="tbCount">${c.works || 0} works · ${c.broken || 0} broken · ${toTest(r)} untested</span>
+    <input id="tbRoundNote" data-draft-note="round-${esc(r.id)}" maxlength="2000" aria-label="Note for this round (optional)" placeholder="Note for this round (optional)" value="${esc(getDraft("note:round-" + r.id) || r.note)}">
+    <button type="button" class="btn primary" id="tbSubmit">Submit round</button><button type="button" class="btn" data-export="1">Export a copy</button>
+    <div class="tb-status" id="tbStatus" role="status" aria-live="polite"></div>`;
+}
+
+function captureFocus() {
+  const el = document.activeElement;
+  if (pendingFocus) { const k = pendingFocus; pendingFocus = ""; return { fk: k }; }
+  if (!el || !el.dataset || !el.dataset.fk) return null;
+  const keep = { fk: el.dataset.fk, cid: el.dataset.cid };
+  if (el.tagName === "INPUT") { keep.value = el.value; keep.s = el.selectionStart; keep.e = el.selectionEnd; }
+  return keep;
+}
+function restoreFocus(keep) {
+  if (!keep) return;
+  const root = $("roundScroll");
+  const el = root.querySelector(`[data-fk="${CSS.escape(keep.fk)}"]`) || (keep.cid && root.querySelector(`[data-fk="main:${CSS.escape(keep.cid)}"]`));
+  if (!el) return;
+  if (keep.value !== undefined && el.tagName === "INPUT" && el.value !== keep.value) el.value = keep.value;
+  el.focus();
+  if (keep.s !== undefined && el.setSelectionRange) try { el.setSelectionRange(keep.s, keep.e); } catch {}
+}
+
+function renderPane(resetScroll) {
+  const scroll = $("roundScroll"), bar = $("roundBar");
+  const keep = captureFocus(), top = scroll.scrollTop;
+  const r = roundOf(activeTab);
+  if (tbError) { scroll.innerHTML = `<div class="tb-empty" role="alert">${esc(tbError)}</div>`; bar.hidden = true; return; }
+  if (activeTab === "history") {
+    scroll.innerHTML = historyHtml(); bar.hidden = true;
+    const l = tb && tb.rounds[tb.rounds.length - 1]; if (l) pills(l);
+  } else if (r) {
+    scroll.innerHTML = roundHtml(r); pills(r);
+    bar.hidden = !r.open;
+    if (r.open) {
+      const active = document.activeElement, hadNote = active && active.id === "tbRoundNote" ? { v: active.value, s: active.selectionStart } : null;
+      const status = $("tbStatus") ? $("tbStatus").textContent : "";
+      bar.innerHTML = barHtml(r);
+      if (status) $("tbStatus").textContent = status;
+      if (hadNote) { $("tbRoundNote").value = hadNote.v; $("tbRoundNote").focus(); try { $("tbRoundNote").setSelectionRange(hadNote.s, hadNote.s); } catch {} }
+    }
+  }
+  scroll.scrollTop = resetScroll ? 0 : top;
+  restoreFocus(keep);
+}
+
+// ---- talking to the server (one request at a time, so clicks cannot arrive out of order) ----
+function tbPost(payload, quiet) {
+  tbPending++;
+  const run = tbQueue.then(async () => {
+    const r = await fetch("/api/testboard", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok || !data.ok) throw new Error(data.error || "Request failed");
+    return data;
+  });
+  tbQueue = run.catch(() => {});
+  return run.then((data) => {
+    tbPending--;
+    if (data.rounds) { tb = data; if (!tbPending) { intent.clear(); if (!quiet) renderAll(false); else renderTabs(); } }
+    return data;
+  }, (err) => { tbPending--; if (!tbPending) intent.clear(); setStatus("Not saved: " + err.message + ". Press Refresh.", true); throw err; });
+}
+
+function setMark(cid, state, note) {
+  const r = openRound(); if (!r) return Promise.resolve();
+  if (state === "clear") intent.delete(cid); else intent.set(cid, state);
+  if (state === "broken") pendingFocus = "note:" + cid;
+  return tbPost({ action: "mark", round_id: r.id, card_id: cid, state, note }).catch(() => loadBoard());
+}
+
+const scrollEl = $("roundScroll");
+scrollEl.addEventListener("click", (e) => {
+  if (e.target.closest("[data-export]")) { exportCopy(); return; }
+  const b = e.target.closest("[data-act]"), r = openRound();
+  if (!b || !r) return;
+  const cid = b.dataset.cid, c = cardOf(r, cid);
+  const cur = intent.has(cid) ? intent.get(cid) : c && c.state;
+  const act = b.dataset.act;
+  if (act === "works") setMark(cid, cur === "works" ? "untested" : "works");
+  else if (act === "broken") setMark(cid, cur === "broken" ? "untested" : "broken");
+  else setMark(cid, act);
+});
+scrollEl.addEventListener("keydown", (e) => {
+  if ((e.key !== "f" && e.key !== "F") || e.ctrlKey || e.altKey || e.metaKey) return;
+  const b = e.target.closest(".tb-main"); if (!b) return;
+  e.preventDefault(); b.parentElement.querySelector('[data-act="broken"]').click();
+});
+function saveNote(input) {
+  const r = openRound(), cid = input.dataset.note, c = cardOf(r, cid);
+  if (!c || c.state !== "broken" || intent.has(cid) && intent.get(cid) !== "broken") return;
+  if (input.value.trim() === (c.note || "")) return;
+  tbPost({ action: "mark", round_id: r.id, card_id: cid, state: "broken", note: input.value }, true).catch(() => {});
+}
+scrollEl.addEventListener("input", (e) => {
+  if (!e.target.dataset || !e.target.dataset.note) return;
+  clearTimeout(noteTimer); const input = e.target;
+  noteTimer = setTimeout(() => saveNote(input), 700);
+});
+scrollEl.addEventListener("change", (e) => { if (e.target.dataset && e.target.dataset.note) { clearTimeout(noteTimer); saveNote(e.target); } });
+scrollEl.addEventListener("toggle", (e) => {
+  const g = e.target.dataset && e.target.dataset.group;
+  if (g) { if (e.target.open) openGroups.add(g); else openGroups.delete(g); }
+}, true);
+
+$("roundBar").addEventListener("click", async (e) => {
+  if (e.target.closest("[data-export]")) { exportCopy(); return; }
+  if (!e.target.closest("#tbSubmit")) return;
+  const r = openRound(); if (!r) return;
+  const btn = $("tbSubmit"); btn.disabled = true; setStatus("Sending…");
+  try {
+    const d = await tbPost({ action: "submit", round_id: r.id, note: $("tbRoundNote").value });
+    setDraft("note:round-" + r.id, "");
+    const c = d.submitted.counts;
+    setStatus(`Submitted at ${new Date().toLocaleTimeString()}: ${c.works} works, ${c.broken} broken, ${c.untested} untested. Tell Claude: "read the test board".`);
+  } catch { /* tbPost already showed why */ }
+  const again = $("tbSubmit"); if (again) again.disabled = false;
+});
+async function exportCopy() {
+  try {
+    const d = await tbPost({ action: "export" }, true);
+    const msg = "Copy saved: exports/" + d.path.split(/[\\/]/).pop() + " in the app data folder";
+    setStatus(msg); const h = $("tbExported"); if (h) h.textContent = msg;
+  } catch { /* shown by tbPost */ }
+}
+
+$("tabs").addEventListener("click", (e) => { const t = e.target.closest("[data-tab]"); if (t) selectTab(t.dataset.tab, false); });
+$("tabs").addEventListener("keydown", (e) => {
+  const ids = tabList().map((t) => t.id); let i = ids.indexOf(activeTab);
+  if (e.key === "ArrowRight") i = (i + 1) % ids.length; else if (e.key === "ArrowLeft") i = (i - 1 + ids.length) % ids.length;
+  else if (e.key === "Home") i = 0; else if (e.key === "End") i = ids.length - 1; else return;
+  e.preventDefault(); selectTab(ids[i], true);
+});
+$("refreshBtn").addEventListener("click", loadBoard);
+
+setTilesView(tilesView);
 loadSuite();
+loadBoard();
 </script>
 </body>
 </html>

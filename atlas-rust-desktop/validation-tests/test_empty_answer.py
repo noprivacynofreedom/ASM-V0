@@ -7,6 +7,7 @@ import swarm_run
 
 
 class EmptyAnswer(unittest.TestCase):
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_local_empty_answer_is_retried_once_with_a_bigger_limit(self):
         limits, thinks = [], []
         def fake(prompt, temperature=0, max_tokens=0, model=None, think=True, **kw):
@@ -49,9 +50,11 @@ class EmptyAnswer(unittest.TestCase):
             if old_setting is not None:
                 config.SETTINGS["llm_think"] = old_setting
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_local_still_empty_after_retry_returns_empty(self):
         self.assertEqual(swarm_run._ask_local(lambda *a, **k: "  ", "p", "coder"), "")
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_local_good_answer_asks_only_once(self):
         calls = []
         swarm_run._ask_local(lambda *a, **k: calls.append(1) or "ok", "p", "coder")
@@ -72,6 +75,7 @@ class EmptyAnswer(unittest.TestCase):
         self.assertIn("SAFETY", cloud_llm._gemini_why({"promptFeedback": {"blockReason": "SAFETY"}}))
         self.assertEqual(cloud_llm._gemini_why({}), "")
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_bot_prompt_carries_project_facts(self):
         self.assertIn("Atlas Chat", swarm_run.PROJECT_CONTEXT)
 

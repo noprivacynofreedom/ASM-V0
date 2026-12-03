@@ -1063,51 +1063,6 @@ impl OwnedChildren {
                 )
             })?;
         } else {
-            let bundled_exe = root
-                .join("runtime")
-                .join("llama-swap")
-                .join("llama-swap.exe");
-            let exe_path = if bundled_exe.is_file() {
-                bundled_exe
-            } else {
-                #[cfg(debug_assertions)]
-                {
-                    let configured_exe = settings
-                        .get("llama_swap_exe")
-                        .and_then(Value::as_str)
-                        .ok_or("settings.json missing llama_swap_exe")?;
-                    resolve_root_path(&root, configured_exe)
-                }
-                #[cfg(not(debug_assertions))]
-                {
-                    return Err(format!(
-                        "Packaged llama-swap executable is missing: {}",
-                        bundled_exe.display()
-                    ));
-                }
-            };
-            let config_path = {
-                let bundled = root.join("runtime").join("llama-swap").join("config.yaml");
-                if bundled.is_file() {
-                    discover_llama_config(&root, &bundled)
-                } else {
-                    #[cfg(debug_assertions)]
-                    {
-                        let configured_config = settings
-                            .get("llama_swap_config")
-                            .and_then(Value::as_str)
-                            .ok_or("settings.json missing llama_swap_config")?;
-                        resolve_root_path(&root, configured_config)
-                    }
-                    #[cfg(not(debug_assertions))]
-                    {
-                        return Err(format!(
-                            "Packaged llama-swap config is missing: {}",
-                            bundled.display()
-                        ));
-                    }
-                }
-            };
             // The user's own llama-swap (settings.json: llama_swap_exe + llama_swap_config) wins over the
             // packaged one, so a hand-tuned config starts with Atlas. Used only when both files exist.
             let user_pair = match (
@@ -1120,7 +1075,57 @@ impl OwnedChildren {
                 }
                 _ => None,
             };
-            let (exe_path, config_path) = user_pair.unwrap_or((exe_path, config_path));
+            let (exe_path, config_path) = match user_pair {
+                Some(pair) => pair,
+                None => {
+                    let bundled_exe = root
+                        .join("runtime")
+                        .join("llama-swap")
+                        .join("llama-swap.exe");
+                    let exe_path = if bundled_exe.is_file() {
+                        bundled_exe
+                    } else {
+                        #[cfg(debug_assertions)]
+                        {
+                            let configured_exe = settings
+                                .get("llama_swap_exe")
+                                .and_then(Value::as_str)
+                                .ok_or("settings.json missing llama_swap_exe")?;
+                            resolve_root_path(&root, configured_exe)
+                        }
+                        #[cfg(not(debug_assertions))]
+                        {
+                            return Err(format!(
+                                "No model server is set up yet. In PowerShell run: python \"{}\" --desktop  then restart Atlas Chat.",
+                                root.join("setup_my_server.py").display()
+                            ));
+                        }
+                    };
+                    let config_path = {
+                        let bundled = root.join("runtime").join("llama-swap").join("config.yaml");
+                        if bundled.is_file() {
+                            discover_llama_config(&root, &bundled)
+                        } else {
+                            #[cfg(debug_assertions)]
+                            {
+                                let configured_config = settings
+                                    .get("llama_swap_config")
+                                    .and_then(Value::as_str)
+                                    .ok_or("settings.json missing llama_swap_config")?;
+                                resolve_root_path(&root, configured_config)
+                            }
+                            #[cfg(not(debug_assertions))]
+                            {
+                                return Err(format!(
+                                "No model server is set up yet. In PowerShell run: python \"{}\" --desktop  then restart Atlas Chat.",
+                                root.join("setup_my_server.py").display()
+                            ));
+                            }
+                        }
+                    };
+                    (exe_path, config_path)
+                }
+            };
             if !exe_path.is_file() {
                 return Err(format!(
                     "llama-swap executable not found: {}",

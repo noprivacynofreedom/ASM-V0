@@ -87,6 +87,7 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
         else:
             config.SETTINGS.pop("llm_fallback_models", None)
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_tailscale_cgnat_peer_accepted_while_public_ip_rejected(self):
         self.assertEqual(CP.parse_url("http://100.64.0.15:8080"), ("100.64.0.15", 8080, ""))
         self.assertEqual(CP.parse_url("100.64.0.1:9000"), ("100.64.0.1", 9000, ""))
@@ -94,6 +95,7 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
         self.assertTrue(CP.parse_url("http://100.128.0.1:8080")[2])
         self.assertTrue(CP.parse_url("http://8.8.8.8:8080")[2])
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_shared_peer_failure_falls_back_to_local_swap_and_cools_down_peer(self):
         with open(os.path.join(self._tmp, "settings.json"), "w", encoding="utf-8") as f:
             json.dump({
@@ -123,6 +125,7 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
         self.assertFalse(CP.peer_healthy("100.64.0.20", 8080))
         self.assertEqual(CP.route("coder"), (None, None, None))
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_cloud_multi_key_pool_rotates_on_429_without_leaking_keys(self):
         keys_file = os.path.join(self._tmp, "cloud_keys.json")
         old_keys_env = os.environ.get("ATLAS_CLOUD_KEYS_FILE")
@@ -180,6 +183,7 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
             else:
                 os.environ["ATLAS_CLOUD_SWARM"] = old_cloud_on
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_llm_multi_tier_fallback_chain_recovers_from_cloud_and_broken_tier(self):
         old_cloud_on = os.environ.get("ATLAS_CLOUD_SWARM")
         os.environ["ATLAS_CLOUD_SWARM"] = "0"  # force cloud:auto to fail immediately
@@ -209,6 +213,7 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
             else:
                 os.environ["ATLAS_CLOUD_SWARM"] = old_cloud_on
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_memory_sync_reconciles_drift_and_rescues_wip_without_switching_branch(self):
         repo = tempfile.mkdtemp(prefix="atlas-mem-repo-")
         _git_cmd(repo, "init", "-b", "main")
@@ -260,11 +265,13 @@ class ConductorMeshAndSyncTests(unittest.TestCase):
         notes = ctx_sync.read_log(self._tmp, "atlas")
         self.assertTrue(any(n["source"] == "memory-sync" for n in notes))
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_sync_panel_ui_and_routes_wired(self):
         html = Path(ATLAS_DIR, "index.html").read_text(encoding="utf-8")
         for needle in ('id="syncScanBtn"', 'id="syncReconcileBtn"', 'id="syncRescueBtn"', '"/api/sync/scan"', '"/api/sync/run"'):
             self.assertIn(needle, html)
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_server_cloud_chat_cascades_to_tasks_then_coder(self):
         import server
 

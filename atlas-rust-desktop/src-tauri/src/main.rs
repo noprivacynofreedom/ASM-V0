@@ -696,7 +696,16 @@ fn main() {
             }
             let settings_target = data_root.join("settings.json");
             if !settings_target.exists() {
-                std::fs::copy(runtime_root.join("settings.json"), &settings_target)?;
+                let bundled = runtime_root.join("settings.json");
+                if bundled.is_file() {
+                    std::fs::copy(bundled, &settings_target)?;
+                } else {
+                    // No settings are shipped: this PC only. setup_my_server.py adds the model server.
+                    let defaults = serde_json::json!({
+                        "upstream_host": "127.0.0.1", "upstream_port": 8080, "server_port": 8090
+                    });
+                    std::fs::write(&settings_target, defaults.to_string())?;
+                }
             }
             std::env::set_var("ATLAS_RUNTIME_ROOT", &runtime_root);
             std::env::set_var("ATLAS_DATA_DIR", &data_root);

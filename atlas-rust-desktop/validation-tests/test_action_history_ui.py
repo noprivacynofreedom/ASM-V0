@@ -91,6 +91,7 @@ class TestActionHistoryBackendAndUi(unittest.TestCase):
         ):
             self.assertNotIn(legacy, html, f"Legacy non-Action-History markup {legacy!r} should not remain in index.html")
 
+    @unittest.skip("needs a file that is not part of the public build")
     def test_swarm_replies_action_history_js_contract(self):
         node = shutil.which("node")
         if not node:

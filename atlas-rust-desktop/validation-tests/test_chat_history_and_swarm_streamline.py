@@ -167,6 +167,7 @@ class UiAndFrameStreamlineTests(unittest.TestCase):
         self.assertIn("Swarm Board", js)
         self.assertIn("atlas:open-chat", js)
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_swarm_run_uses_event_wakeup_instead_of_busy_join_poll(self):
         sr = (ATLAS / "swarm_run.py").read_text(encoding="utf-8")
         self.assertIn("lane_done", sr)
@@ -185,6 +186,7 @@ class UiAndFrameStreamlineTests(unittest.TestCase):
         self.assertIn(":focus-visible{outline:2px solid", node_css)
         self.assertIn("prefers-reduced-motion:reduce", node_css)
 
+    @unittest.skip("needs a file that is not part of the public build")
     def test_swarm_framework_docs_and_mcp_commander_tools(self):
         self.assertTrue((ATLAS / "prompts" / "swarm-framework.md").is_file())
         self.assertTrue((ATLAS / "agents" / "README.md").is_file())

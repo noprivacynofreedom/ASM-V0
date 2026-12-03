@@ -320,6 +320,7 @@ class RealCommanderProcess(Base):
 
 
 class NightDevBacklog(unittest.TestCase):
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_only_real_todo_items_are_seeded(self):
         import headless_dev
         with tempfile.TemporaryDirectory() as tmp:

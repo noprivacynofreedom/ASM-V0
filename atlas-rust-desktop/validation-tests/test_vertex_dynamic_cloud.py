@@ -166,6 +166,7 @@ class VertexDynamicCloudTests(unittest.TestCase):
         v_after = next(p for p in cleared["providers"] if p["id"] == "vertex")
         self.assertFalse(v_after["key_set"])
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_swarm_offload_spreads_work_across_live_keys_without_leaking_secrets(self):
         cloud_llm.save_keys({
             "cloud_enabled": True,

@@ -2308,6 +2308,8 @@ class Handler(BaseHTTPRequestHandler):
         raw = (raw_input or "").strip()
         if raw.lower() == "stop":
             return self._send_swarm_text("swarm-stop", _swarm_stop())
+        if getattr(swarm_run, "STUB", False):
+            return self._send_swarm_text("swarm-help", "/swarm is not included in the public build.")
         if not raw or raw.lower() in ("help", "--help", "-h", "?"):
             help_text = (
                 "**Atlas Swarm / Hyperswarm**\n\n"
@@ -2405,7 +2407,8 @@ class Handler(BaseHTTPRequestHandler):
         if swarm:
             chunks[0]["atlas_swarm"] = swarm  # the UI reads this to make one chat per bot
         payload = "".join("data: " + json.dumps(c) + "\n\n" for c in chunks) + "data: [DONE]\n\n"
-        return self._send(200, payload, "text/event-stream; charset=utf-8")
+        self._send(200, payload, "text/event-stream; charset=utf-8")
+        return True  # callers fall through to normal chat on a falsy result
 
     def _add_default_prompt(self, body):
         """Inject the editable persistent prompt into ordinary chat requests.
@@ -5276,7 +5279,9 @@ class Handler(BaseHTTPRequestHandler):
                     body = {}
             except ValueError:
                 body = {}
-            pod_id = str(body.get("pod_id") or SETTINGS.get("runpod_pod_id") or os.environ.get("ATLAS_RUNPOD_POD_ID") or "pnrm5a8bp2supo").strip()
+            # The user's own pod only. With none set, start_watchdog rejects the empty id.
+            pod_id = str(body.get("pod_id") or runpod_models.resolve_pod_id(SETTINGS, os.environ)
+                         or os.environ.get("ATLAS_RUNPOD_POD_ID") or "").strip()
             repo_dir = str(body.get("repo_dir") or workspace_root() or "").strip()
             max_idle = float(body.get("max_idle_minutes") or 4.0)
             res = _RUNPOD.start_watchdog(pod_id=pod_id, max_idle_minutes=max_idle, repo_dir=repo_dir)
@@ -5437,9 +5442,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 
+class LocalServer(ThreadingHTTPServer):
+    # On Windows address reuse lets two programs listen on one port. Refuse that.
+    allow_reuse_address = os.name != "nt"
+
+
 def create_server():
     """Create (but do not start) the local HTTP server so the desktop launcher owns it."""
-    httpd = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    httpd = LocalServer(("127.0.0.1", PORT), Handler)
     httpd.daemon_threads = True
     _HTTPD_REF[0] = httpd
     try:
@@ -5473,4 +5483,6 @@ def serve():
 
 if __name__ == "__main__":
     print(f"Atlas Chat on http://127.0.0.1:{PORT}")
+    if not os.path.exists(SETTINGS_PATH):
+        print("First run? Press Ctrl+C, then run  python setup_my_server.py  to set up your own model server.")
     serve()

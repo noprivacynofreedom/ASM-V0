@@ -8,6 +8,11 @@ from urllib.parse import urlparse, parse_qs
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 
 PROXY_PORT = 8091
+
+
+class _Server(ThreadingHTTPServer):
+    # Never share a port: on Windows, address reuse would let two copies listen on it.
+    allow_reuse_address = False
 # Atlas Bot Logs page: this script is added to llama-swap's /ui/ page; the data comes from the Atlas task table.
 BOTLOGS_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "atlas_botlogs.js")
 BOTLOGS_TAG = b'<script src="/__atlas/bot-logs.js" defer></script>'
@@ -243,7 +248,7 @@ def _handler(host, port):
 
 def start(host, port, listen=PROXY_PORT):
     try:
-        srv = ThreadingHTTPServer(("127.0.0.1", listen), _handler(host, port))
+        srv = _Server(("127.0.0.1", listen), _handler(host, port))
     except OSError:
         return None  # port taken: the tab falls back to :8080 directly
     threading.Thread(target=srv.serve_forever, daemon=True).start()

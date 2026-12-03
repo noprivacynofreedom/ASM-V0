@@ -42,6 +42,7 @@ class TestReasoningSummarySplit(unittest.TestCase):
         prompt = (ATLAS_DIR / "prompts" / "default-prompt.md").read_text(encoding="utf-8")
         self.assertLess(len(prompt), 3200)
 
+    @unittest.skip("needs a file that is not part of the public build")
     def test_harness_plan_records_less_reliance_person_curve_and_behavior_checks(self):
         repo_root = TESTS_DIR.parent.parent
         plan = (repo_root / "docs" / "HARNESS_ARCHITECTURE_PLAN.md").read_text(encoding="utf-8")

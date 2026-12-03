@@ -35,6 +35,7 @@ class HyperswarmModesTest(unittest.TestCase):
         self.assertEqual(cloud_llm.model_name("cerebras"), "llama-3.3-70b")
         self.assertEqual(cloud_llm.model_name("github"), "gpt-4o-mini")
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_local_mode_runs_offline(self):
         prompts = []
         def stub_llm(p, *a, **k):
@@ -55,6 +56,7 @@ class HyperswarmModesTest(unittest.TestCase):
         self.assertTrue(log["done"])
         self.assertEqual(log["status"], "completed")
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_abliterated_mode_injects_unrestricted_directive(self):
         prompts = []
         def stub_llm(p, *a, **k):
@@ -72,6 +74,7 @@ class HyperswarmModesTest(unittest.TestCase):
             time.sleep(0.05)
         self.assertTrue(any("[MODE: ABLITERATED / UNRESTRICTED]" in p for p in prompts))
 
+    @unittest.skip("needs a closed-source module that the public build replaces with a stand-in")
     def test_hyper_mode_preserves_pipeline_support(self):
         old_key = os.environ.get("GEMINI_API_KEY")
         try:
