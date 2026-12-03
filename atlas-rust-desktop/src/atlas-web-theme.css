@@ -1,0 +1,265 @@
+/* Atlas Web theme for the desktop frame (top bar, Live sidebar, Node, Operations).
+   It is the default look. Colours, fonts and sizes are copied from the Atlas web app
+   (web/static/hud.css and sidebar.css): flat near-black, thin grey lines, square corners,
+   one muted purple accent, mono type. The chat page tells the frame which theme is on
+   ("atlas:ui-theme"); Optik Dark and DedSec Dark keep the old frame colours. */
+
+html[data-theme="atlasweb"] {
+  --aw-bg: #0a080e;
+  --aw-side: #0c0a11;
+  --aw-card: rgba(8, 6, 11, 0.92);
+  --aw-btn: #121019;
+  --aw-hover: #18131f;
+  --aw-selected: #2a1a3d;
+  --aw-line: #26242c;
+  --aw-line-strong: #403b4b;
+  --aw-accent: #a76bce;
+  --aw-accent-strong: #8347a9;
+  --aw-bracket: #e9dcff;
+  --aw-text: #e8e4f0;
+  --aw-dim: #bdb6c9;
+  --aw-muted: #9e8fb0;
+  --aw-ok: #199e70;
+  --aw-ok-text: #3fcf8e;
+  --aw-warn: #c98500;
+  --aw-bad: #d9534f;
+  --aw-bad-text: #ff8a84;
+  --aw-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  background: var(--aw-bg);
+  color: var(--aw-text);
+}
+
+/* Flat: square corners, no glow. Focus rings stay (they may be drawn with box-shadow). */
+html[data-theme="atlasweb"] *,
+html[data-theme="atlasweb"] *::before,
+html[data-theme="atlasweb"] *::after { border-radius: 0 !important; text-shadow: none !important; }
+html[data-theme="atlasweb"] *:not(:focus-visible) { box-shadow: none !important; }
+/* Round only where the shape carries meaning: status dots and spinners. */
+html[data-theme="atlasweb"] .ls-dot,
+html[data-theme="atlasweb"] .frame-status i,
+html[data-theme="atlasweb"] .pulse,
+html[data-theme="atlasweb"] .animate-spin { border-radius: 50% !important; }
+html[data-theme="atlasweb"] ::selection { background: var(--aw-accent-strong); color: #fff; }
+html[data-theme="atlasweb"] :focus-visible { outline: 2px solid var(--aw-bracket); outline-offset: 2px; }
+
+html[data-theme="atlasweb"] body,
+html[data-theme="atlasweb"] #root,
+html[data-theme="atlasweb"] .app-frame,
+html[data-theme="atlasweb"] .app-frame iframe { background: var(--aw-bg); }
+
+/* ---- top bar ---- */
+html[data-theme="atlasweb"] .frame-bar {
+  background: var(--aw-side); border-bottom: 1px solid var(--aw-line);
+  color: var(--aw-muted); font-family: var(--aw-mono);
+}
+html[data-theme="atlasweb"] .frame-brand { color: var(--aw-text); font: 400 13px var(--aw-mono); letter-spacing: 3px; }
+html[data-theme="atlasweb"] .frame-status {
+  background: transparent; border: 1px solid var(--aw-ok); color: var(--aw-ok-text);
+  font: 400 10px var(--aw-mono); letter-spacing: 1.5px;
+}
+html[data-theme="atlasweb"] .frame-status i { background: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .frame-status.offline { background: transparent; border-color: var(--aw-warn); color: #e0a93a; }
+html[data-theme="atlasweb"] .frame-status.offline i { background: #e0a93a; }
+html[data-theme="atlasweb"] .frame-bar button {
+  background: transparent; border: 1px solid var(--aw-line); color: var(--aw-muted);
+  font: 400 10px var(--aw-mono); letter-spacing: 1.5px;
+}
+html[data-theme="atlasweb"] .frame-bar button:hover { background: var(--aw-hover); border-color: var(--aw-line); color: var(--aw-text); }
+html[data-theme="atlasweb"] .desktop-nav button { border-color: transparent; }
+html[data-theme="atlasweb"] .desktop-nav button:hover { border-color: transparent; }
+html[data-theme="atlasweb"] .desktop-nav button.selected,
+html[data-theme="atlasweb"] .frame-tests-btn.selected,
+html[data-theme="atlasweb"] .frame-live-btn.active {
+  background: var(--aw-selected) !important; border-color: var(--aw-accent) !important; color: var(--aw-text) !important;
+}
+html[data-theme="atlasweb"] .frame-live-btn .ls-dot { background: #5d5868; }
+html[data-theme="atlasweb"] .frame-live-btn .ls-dot.live { background: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .frame-live-btn .ls-badge { background: transparent; border: 1px solid var(--aw-ok); color: var(--aw-ok-text); }
+
+/* ---- Live sidebar ---- */
+html[data-theme="atlasweb"] .ls-resizer { background: var(--aw-side); border-left: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-resizer:hover,
+html[data-theme="atlasweb"] .ls-resizer.dragging { background: var(--aw-accent); }
+html[data-theme="atlasweb"] .ls-rail {
+  background: var(--aw-bg); color: var(--aw-text); border-left: 1px solid var(--aw-line);
+  font-family: var(--aw-mono); font-size: 12px;
+}
+html[data-theme="atlasweb"] .ls-topbar { background: var(--aw-side); border-bottom: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-tab { color: var(--aw-muted); border: 1px solid transparent; font: 400 11px var(--aw-mono); letter-spacing: 0.5px; }
+html[data-theme="atlasweb"] .ls-tab:hover { background: var(--aw-hover); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-tab.active { background: var(--aw-selected); border-color: var(--aw-accent); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-icon-btn { color: var(--aw-muted); }
+html[data-theme="atlasweb"] .ls-icon-btn:hover { background: var(--aw-hover); border-color: var(--aw-line); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-subbar { background: var(--aw-bg); border-bottom: 1px solid var(--aw-line); color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-pill-btn { background: var(--aw-btn); border: 1px solid var(--aw-line); color: var(--aw-dim); font-family: var(--aw-mono); letter-spacing: 1px; }
+html[data-theme="atlasweb"] .ls-pill-btn:hover { border-color: var(--aw-accent); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-pill-btn.sel { background: #1a1126; border-color: var(--aw-accent); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-pill-btn.on { background: #0a1a14; border-color: var(--aw-ok); color: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .ls-pill-btn.off { background: #1c0d0d; border-color: var(--aw-bad); color: var(--aw-bad-text); }
+html[data-theme="atlasweb"] .ls-picker { background: var(--aw-side); border: 1px solid var(--aw-accent); }
+html[data-theme="atlasweb"] .ls-picker-input { background: var(--aw-bg); border: 1px solid var(--aw-line); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-picker-item { color: var(--aw-dim); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-picker-item:hover { background: var(--aw-selected); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-section-toggle { color: var(--aw-muted); font: 400 11px var(--aw-mono); letter-spacing: 2px; text-transform: uppercase; }
+html[data-theme="atlasweb"] .ls-section-toggle:hover { color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-card { background: var(--aw-card); border: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-card.running { border-color: var(--aw-ok); }
+html[data-theme="atlasweb"] .ls-card.error { border-color: var(--aw-bad); }
+html[data-theme="atlasweb"] .ls-card-head { color: var(--aw-text); font: 700 12px var(--aw-mono); letter-spacing: 0.5px; }
+html[data-theme="atlasweb"] .ls-card-head:hover { background: var(--aw-hover); }
+html[data-theme="atlasweb"] .ls-card-dur { color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-card-dur.live { color: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .ls-card-dur.err { color: var(--aw-bad-text); }
+html[data-theme="atlasweb"] .ls-card-body { background: var(--aw-bg); border-top: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-meta-strip { color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-kind-pill { background: transparent; border: 1px solid var(--aw-line-strong); color: var(--aw-accent); }
+html[data-theme="atlasweb"] .ls-kind-pill.chat { border-color: var(--aw-ok); color: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .ls-mini-btn { background: #13111a; border: 1px solid var(--aw-line); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-mini-btn:hover { background: var(--aw-selected); border-color: var(--aw-accent); color: #fff; }
+html[data-theme="atlasweb"] .ls-mini-btn.danger { border-color: var(--aw-bad); color: var(--aw-bad-text); }
+html[data-theme="atlasweb"] .ls-mini-btn.danger:hover { background: #1c0d0d; }
+html[data-theme="atlasweb"] .ls-split,
+html[data-theme="atlasweb"] .ls-diff-box { background: #060509; border: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-pane { color: var(--aw-dim); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-pane.cmd { background: var(--aw-side); color: var(--aw-dim); }
+html[data-theme="atlasweb"] .ls-pane.out { border-top: 1px solid var(--aw-line); color: var(--aw-text); }
+html[data-theme="atlasweb"] .ls-diff-head { background: var(--aw-side); border-bottom: 1px solid var(--aw-line); color: var(--aw-dim); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-diff-line .ln { color: #7d7690; border-right: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-doc-bar { background: var(--aw-side); border-bottom: 1px solid var(--aw-line); color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-doc-pre { background: #060509; color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-doc-md { background: var(--aw-bg); color: var(--aw-dim); font: 12px/1.6 var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-doc-md h1,
+html[data-theme="atlasweb"] .ls-doc-md h2,
+html[data-theme="atlasweb"] .ls-doc-md h3 { color: var(--aw-text); text-transform: uppercase; letter-spacing: 0.5px; }
+html[data-theme="atlasweb"] .ls-doc-md h1 { border-bottom: 1px solid var(--aw-line); }
+html[data-theme="atlasweb"] .ls-doc-md h2 { color: var(--aw-accent); }
+html[data-theme="atlasweb"] .ls-doc-md h3 { color: var(--aw-bracket); }
+html[data-theme="atlasweb"] .ls-doc-md code { background: var(--aw-btn); border: 1px solid var(--aw-line); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-doc-md pre { background: #060509; border: 1px solid var(--aw-line); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-empty { background: var(--aw-card); border: 1px solid var(--aw-line); color: var(--aw-muted); }
+html[data-theme="atlasweb"] .ls-reply-head,
+html[data-theme="atlasweb"] .ls-reply-note { border-color: var(--aw-line); color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-reply-pick select { background: var(--aw-bg); border: 1px solid var(--aw-line); color: var(--aw-text); font: 12px var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-reply-meta { color: var(--aw-muted); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-reply-state.run { color: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .ls-reply-state.error { color: var(--aw-bad-text); }
+html[data-theme="atlasweb"] .ls-reply-link { color: var(--aw-accent); }
+html[data-theme="atlasweb"] .ls-reply-thinking { background: #060509; color: var(--aw-dim); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-reply-facts dt { color: var(--aw-muted); font: 400 10px var(--aw-mono); letter-spacing: 1.5px; }
+html[data-theme="atlasweb"] .ls-reply-facts dd { color: var(--aw-text); font: 12px/1.5 var(--aw-mono); }
+html[data-theme="atlasweb"] .ls-reply-pick select:focus-visible,
+html[data-theme="atlasweb"] .ls-reply-link:focus-visible,
+html[data-theme="atlasweb"] .ls-reply-thinking:focus-visible { outline: 2px solid var(--aw-accent); outline-offset: -2px; }
+html[data-theme="atlasweb"] .ls-empty code { background: var(--aw-bg); border: 1px solid var(--aw-line); color: var(--aw-accent); font-family: var(--aw-mono); }
+
+/* ---- Atlas Node and Operations pages ---- */
+html[data-theme="atlasweb"] .node-page,
+html[data-theme="atlasweb"] .ops-page { background: var(--aw-bg); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .node-panel,
+html[data-theme="atlasweb"] .node-summary > div,
+html[data-theme="atlasweb"] .metric-row > div,
+html[data-theme="atlasweb"] .gpu-card,
+html[data-theme="atlasweb"] .consent-card,
+html[data-theme="atlasweb"] .network-card,
+html[data-theme="atlasweb"] .ops-instance,
+html[data-theme="atlasweb"] .ops-model,
+html[data-theme="atlasweb"] .ops-agent-row,
+html[data-theme="atlasweb"] .ops-trend,
+html[data-theme="atlasweb"] .ops-selected-detail { background: var(--aw-card); border-color: var(--aw-line); }
+html[data-theme="atlasweb"] .node-summary { background: var(--aw-line); }
+html[data-theme="atlasweb"] .node-json,
+html[data-theme="atlasweb"] .benchmark-result,
+html[data-theme="atlasweb"] .ops-snapshot,
+html[data-theme="atlasweb"] .ops-screen,
+html[data-theme="atlasweb"] .ops-screen iframe,
+html[data-theme="atlasweb"] .inline-controls select,
+html[data-theme="atlasweb"] .field-label input,
+html[data-theme="atlasweb"] .field-label textarea { background: #060509; border-color: var(--aw-line); }
+html[data-theme="atlasweb"] .node-page button,
+html[data-theme="atlasweb"] .node-refresh,
+html[data-theme="atlasweb"] .gpu-icon,
+html[data-theme="atlasweb"] .inline-controls button,
+html[data-theme="atlasweb"] .panel-title button,
+html[data-theme="atlasweb"] .ops-mode button { background: #13111a; border-color: var(--aw-line); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .node-page button:hover,
+html[data-theme="atlasweb"] .ops-mode button:hover { border-color: var(--aw-accent); }
+html[data-theme="atlasweb"] .ops-model.chosen,
+html[data-theme="atlasweb"] .ops-mode button.chosen { background: var(--aw-selected); border-color: var(--aw-accent); }
+html[data-theme="atlasweb"] .primary-button { background: var(--aw-accent-strong) !important; border-color: var(--aw-accent-strong) !important; color: #fff !important; }
+html[data-theme="atlasweb"] .danger-button { background: #1c0d0d !important; border-color: var(--aw-bad) !important; color: var(--aw-bad-text) !important; }
+html[data-theme="atlasweb"] .node-error { background: #1c0d0d; }
+html[data-theme="atlasweb"] .node-notice { background: #0a1a14; }
+
+/* ---- CTF, Conduit, Workflows (Tailwind pages) ----
+   These panes ship their own cool blue-grey palette. Arbitrary-value hexes in the
+   source were recoloured to the Atlas palette; the named Tailwind utilities below are
+   remapped here. atlas-web-theme.css is loaded unlayered, so it wins over Tailwind's
+   @layer utilities without !important (ring/box-shadow needs it, to beat the flat rule). */
+html[data-theme="atlasweb"] .feature-pane { background: var(--aw-bg); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .feature-pane .font-sans { font-family: var(--aw-mono); }
+
+/* surfaces */
+html[data-theme="atlasweb"] .feature-pane :is(.bg-white,.bg-white\/95,.bg-slate-50,.bg-slate-100,.bg-slate-800) { background-color: var(--aw-card); }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-slate-900,.bg-slate-950) { background-color: #060509; }
+html[data-theme="atlasweb"] .feature-pane .bg-slate-200 { background-color: var(--aw-hover); }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-slate-400,.bg-slate-700) { background-color: var(--aw-line-strong); }
+
+/* text */
+html[data-theme="atlasweb"] .feature-pane :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-800,.text-slate-900,.text-slate-950) { color: var(--aw-text); }
+html[data-theme="atlasweb"] .feature-pane :is(.text-slate-600,.text-slate-700) { color: var(--aw-dim); }
+html[data-theme="atlasweb"] .feature-pane :is(.text-slate-400,.text-slate-500) { color: var(--aw-muted); }
+
+/* borders + dividers */
+html[data-theme="atlasweb"] .feature-pane :is(.border-slate-100,.border-slate-200,.border-slate-300,.border-slate-400,.border-slate-500,.border-slate-700,.border-slate-800) { border-color: var(--aw-line); }
+html[data-theme="atlasweb"] .feature-pane :is(.divide-slate-100,.divide-slate-200,.divide-slate-800) > :not([hidden]) ~ :not([hidden]) { border-color: var(--aw-line); }
+
+/* purple accent (was blue) */
+html[data-theme="atlasweb"] .feature-pane :is(.bg-blue-500,.bg-blue-600) { background-color: var(--aw-accent-strong); color: #fff; }
+html[data-theme="atlasweb"] .feature-pane :is(.text-blue-100,.text-blue-200,.text-blue-300,.text-blue-400) { color: var(--aw-accent); }
+html[data-theme="atlasweb"] .feature-pane :is(.border-blue-400,.border-blue-500) { border-color: var(--aw-accent); }
+
+/* Tailwind's violet scale follows the app accent, so every violet utility (text, border, tints with /10) is the same purple as Writeups, Practice and Dashboard. */
+html[data-theme="atlasweb"] .feature-pane {
+  --color-violet-50: #1a1126; --color-violet-100: #2a1a3d; --color-violet-200: #d6b8ec;
+  --color-violet-300: #c9a2e6; --color-violet-400: #b886dc;
+  --color-violet-500: var(--aw-accent); --color-violet-600: var(--aw-accent-strong); --color-violet-700: #6f3a8f;
+}
+/* Solid violet buttons keep white text (the same rule as the amber action buttons below). */
+html[data-theme="atlasweb"] .feature-pane .bg-violet-500 { background-color: var(--aw-accent-strong); color: #fff; }
+html[data-theme="atlasweb"] .feature-pane .hover\:bg-violet-400:hover { background-color: var(--aw-accent); color: #fff; }
+/* warm accent (was amber): action buttons -> purple, highlight text -> warm amber */
+html[data-theme="atlasweb"] .feature-pane :is(.bg-amber-400,.bg-amber-500) { background-color: var(--aw-accent-strong); color: #fff; }
+html[data-theme="atlasweb"] .feature-pane .bg-amber-50 { background-color: #1a1405; }
+html[data-theme="atlasweb"] .feature-pane :is(.text-amber-300,.text-amber-400,.text-amber-500,.text-amber-600,.text-amber-700) { color: #e0a93a; }
+html[data-theme="atlasweb"] .feature-pane :is(.border-amber-500) { border-color: #8a6a2a; }
+
+/* ok (green) */
+html[data-theme="atlasweb"] .feature-pane :is(.text-emerald-200,.text-emerald-300,.text-emerald-400,.text-emerald-500,.text-emerald-600,.text-emerald-700) { color: var(--aw-ok-text); }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-emerald-500,.bg-emerald-600) { background-color: var(--aw-ok); color: #fff; }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-emerald-50,.bg-emerald-100,.bg-emerald-950) { background-color: #0a1a14; }
+html[data-theme="atlasweb"] .feature-pane :is(.border-emerald-300,.border-emerald-500,.border-emerald-900) { border-color: var(--aw-ok); }
+
+/* bad (red) */
+html[data-theme="atlasweb"] .feature-pane :is(.text-red-100,.text-red-200,.text-red-300,.text-red-400,.text-red-500,.text-red-600,.text-red-700) { color: var(--aw-bad-text); }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-red-500,.bg-red-600) { background-color: var(--aw-bad); color: #fff; }
+html[data-theme="atlasweb"] .feature-pane :is(.bg-red-50,.bg-red-950) { background-color: #1c0d0d; }
+html[data-theme="atlasweb"] .feature-pane :is(.border-red-300,.border-red-500,.border-red-900) { border-color: var(--aw-bad); }
+
+/* selection rings (box-shadow) -> inset accent outline; beats the flat no-shadow rule */
+html[data-theme="atlasweb"] .feature-pane :is(.ring-blue-400,.ring-blue-500,.ring-amber-500) { box-shadow: inset 0 0 0 1px var(--aw-accent) !important; }
+
+/* form fields + placeholders */
+html[data-theme="atlasweb"] .feature-pane :is(input,textarea,select) { background-color: #060509; border-color: var(--aw-line); color: var(--aw-text); }
+html[data-theme="atlasweb"] .feature-pane :is(input,textarea)::placeholder { color: var(--aw-muted); }
+
+/* ---- start-up card ---- */
+html[data-theme="atlasweb"] .shell button { background: #13111a; border-color: var(--aw-line); color: var(--aw-text); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] .shell .grid article,
+html[data-theme="atlasweb"] .shell .activity { background: var(--aw-card); border-color: var(--aw-line); }
+html[data-theme="atlasweb"] .shell .bar { background: #060509; }
+html[data-theme="atlasweb"] .shell .bar i { background: var(--aw-accent); }
+
+/* ---- splash card shown before the app is ready ---- */
+html[data-theme="atlasweb"] #root > main:not(.shell) { background: var(--aw-card); border: 1px solid var(--aw-line); font-family: var(--aw-mono); }
+html[data-theme="atlasweb"] #root > main:not(.shell) .mark { background: transparent; border: 1px solid var(--aw-accent); color: var(--aw-accent); }
+html[data-theme="atlasweb"] #root > main:not(.shell) .tag { color: var(--aw-accent); }

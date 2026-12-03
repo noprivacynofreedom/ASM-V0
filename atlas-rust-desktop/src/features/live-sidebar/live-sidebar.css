@@ -1,0 +1,980 @@
+/* Claude-style LIVE Right Inspector Sidebar (Option A: Native React inside App.tsx) */
+.app-workspace {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+}
+
+.app-main-pane {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.frame-live-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 9px !important;
+  font-size: 10px !important;
+  letter-spacing: 0.7px;
+  border-radius: 5px;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+/* Test Suite sits at the far right, just left of LIVE, and takes over LIVE's auto margin. */
+.frame-bar .frame-tests-btn {
+  margin-left: auto;
+  padding: 4px 9px;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  border-radius: 5px;
+}
+
+.frame-bar .frame-tests-btn + .frame-live-btn {
+  margin-left: 0;
+}
+
+.frame-bar .frame-refresh {
+  margin-left: 0 !important;
+}
+
+.frame-bar .frame-tests-btn.selected,
+.frame-live-btn.active {
+  border-color: #9d74ff !important;
+  background: rgba(157, 116, 255, 0.16) !important;
+  color: #f3ecff !important;
+}
+
+.frame-live-btn .ls-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6c6382;
+  flex: none;
+}
+
+.frame-live-btn .ls-dot.live {
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+  animation: lsPulse 1.5s ease-in-out infinite;
+}
+
+.frame-live-btn .ls-badge {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.45);
+  border-radius: 999px;
+  padding: 0 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+@keyframes lsPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.86); }
+}
+
+.ls-resizer {
+  position: relative;
+  width: 5px;
+  flex: 0 0 5px;
+  cursor: col-resize;
+  background: #17131f;
+  border-left: 1px solid #2e2444;
+  transition: background-color 120ms ease;
+  user-select: none;
+  touch-action: none;
+}
+
+/* A wider grab area than the 5 px line. */
+.ls-resizer::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+
+.ls-resizer:focus-visible {
+  outline: 2px solid #e9dcff;
+  outline-offset: -2px;
+}
+
+/* While the edge is dragged this covers the chat frame, which would swallow the pointer. */
+.ls-drag-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  cursor: col-resize;
+  background: transparent;
+}
+
+.ls-resizer:hover,
+.ls-resizer.dragging {
+  background: rgba(157, 116, 255, 0.45);
+}
+
+.ls-rail {
+  flex: 0 0 auto;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #131119;
+  color: #e6e2f2;
+  overflow: hidden;
+  font: 12.5px/1.45 "Segoe UI", system-ui, sans-serif;
+  border-left: 1px solid #272136;
+}
+
+.ls-rail * {
+  box-sizing: border-box;
+}
+
+.ls-topbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #191622;
+  border-bottom: 1px solid #2b243c;
+  min-height: 38px;
+}
+
+.ls-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  /* Wrap, so the fixed tabs (Background, Thinking, Why, Next time) stay in view at the default width. */
+  flex-wrap: wrap;
+  max-height: 88px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ls-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ls-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #9e96b6;
+  font: 500 11.5px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 148px;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.ls-tab:hover {
+  color: #efeaff;
+  background: rgba(157, 116, 255, 0.1);
+}
+
+.ls-tab.active {
+  background: #272235;
+  border-color: #463a64;
+  color: #f6f2ff;
+}
+
+.ls-tab-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-tab-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  padding: 1px;
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+.ls-tab-close:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ls-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  position: relative;
+}
+
+.ls-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #a49cb9;
+  cursor: pointer;
+  padding: 0;
+}
+
+.ls-icon-btn:hover {
+  color: #ffffff;
+  background: rgba(157, 116, 255, 0.14);
+  border-color: #3f3359;
+}
+
+.ls-icon-btn:focus-visible,
+.ls-tab:focus-visible,
+.ls-pill-btn:focus-visible,
+.ls-card-head:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.ls-subbar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 10px;
+  background: #15121d;
+  border-bottom: 1px solid #241e33;
+  font: 10.5px ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #968eb0;
+}
+
+.ls-subbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ls-pill-btn {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid #352b4c;
+  background: #1b1726;
+  color: #b7aed0;
+  font: 600 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ls-pill-btn:hover {
+  border-color: #8c66e6;
+  color: #fff;
+}
+
+.ls-scope {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.ls-pill-btn.sel {
+  border-color: #9d74ff;
+  background: rgba(157, 116, 255, 0.16);
+  color: #f3ecff;
+}
+
+.ls-count {
+  margin-left: 4px;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.ls-pill-btn.on {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.12);
+  color: #6ee7b7;
+}
+
+.ls-pill-btn.off {
+  border-color: rgba(251, 113, 133, 0.45);
+  background: rgba(251, 113, 133, 0.1);
+  color: #fda4af;
+}
+
+.ls-picker {
+  position: absolute;
+  top: 32px;
+  right: 0;
+  width: 248px;
+  max-height: 290px;
+  overflow-y: auto;
+  background: #1a1625;
+  border: 1px solid #483a69;
+  border-radius: 8px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+  z-index: 40;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-picker-input {
+  width: 100%;
+  background: #100d17;
+  border: 1px solid #382d52;
+  border-radius: 5px;
+  color: #eee9ff;
+  padding: 5px 8px;
+  font: 11.5px ui-monospace, Consolas, monospace;
+}
+
+.ls-picker-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 7px;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: #d7d1ea;
+  font: 11.5px ui-monospace, Consolas, monospace;
+  cursor: pointer;
+}
+
+.ls-picker-item:hover {
+  background: rgba(157, 116, 255, 0.16);
+  color: #fff;
+}
+
+.ls-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px 9px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ls-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ls-scroll::-webkit-scrollbar-thumb {
+  background: rgba(130, 110, 175, 0.45);
+  border-radius: 3px;
+}
+
+/* Cards keep their height; the list scrolls. Without this, flex squashes them into thin empty bars. */
+.ls-scroll > * {
+  flex: 0 0 auto;
+}
+
+.ls-section-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  color: #9e96b6;
+  font: 600 11.5px "Segoe UI", system-ui, sans-serif;
+  padding: 4px 2px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ls-section-toggle:hover {
+  color: #efeaff;
+}
+
+.ls-card {
+  background: #1c1926;
+  border: 1px solid #2c263b;
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 130ms ease;
+}
+
+.ls-card.running {
+  border-color: rgba(52, 211, 153, 0.48);
+  box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.12) inset;
+}
+
+.ls-card.error {
+  border-color: rgba(251, 113, 133, 0.42);
+}
+
+.ls-card-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  background: transparent;
+  border: 0;
+  color: #e9e5f5;
+  cursor: pointer;
+  text-align: left;
+  font: 500 12.5px/1.3 "Segoe UI", system-ui, sans-serif;
+}
+
+.ls-card-head:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ls-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-card-dur {
+  flex: 0 0 auto;
+  font: 500 11.5px ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #8f87a6;
+  white-space: nowrap;
+}
+
+.ls-card-dur.live {
+  color: #34d399;
+}
+
+.ls-card-dur.stopped {
+  color: #a69ebd;
+}
+
+.ls-card-dur.err {
+  color: #fb7185;
+}
+
+.ls-card-body {
+  border-top: 1px solid #2a2438;
+  padding: 8px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #15121d;
+}
+
+.ls-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font: 10px ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #938bae;
+}
+
+.ls-kind-pill {
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid #3c3156;
+  background: #1e192b;
+  color: #c4b5fd;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.ls-kind-pill.shell,
+.ls-kind-pill.external {
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+.ls-kind-pill.mcp {
+  border-color: rgba(167, 139, 250, 0.45);
+  color: #d8b4fe;
+}
+
+.ls-kind-pill.chat {
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #6ee7b7;
+}
+
+.ls-mini-btn {
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid #3a3052;
+  background: #201a2e;
+  color: #d7d1ec;
+  font: 600 10px ui-monospace, Consolas, monospace;
+  cursor: pointer;
+}
+
+.ls-mini-btn:hover {
+  border-color: #9d74ff;
+  color: #fff;
+}
+
+.ls-mini-btn.danger {
+  border-color: rgba(251, 113, 133, 0.55);
+  color: #fda4af;
+}
+
+.ls-mini-btn.danger:hover {
+  background: rgba(251, 113, 133, 0.16);
+}
+
+/* Dual split monospace panes matching the Claude Desktop Background card */
+.ls-split {
+  border: 1px solid #282236;
+  border-radius: 8px;
+  background: #0f0d15;
+  overflow: hidden;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ls-pane {
+  margin: 0;
+  padding: 9px 10px;
+  font: 11.5px/1.48 ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #cfcbe0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.ls-pane.cmd {
+  color: #b7c2df;
+  background: #12101a;
+  max-height: 120px;
+}
+
+.ls-pane.out {
+  color: #dce0ec;
+  border-top: 1px solid #262135;
+  max-height: 195px;
+}
+
+.ls-pane::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ls-pane::-webkit-scrollbar-thumb {
+  background: rgba(130, 110, 175, 0.45);
+  border-radius: 3px;
+}
+
+.ls-diff-box {
+  border: 1px solid #2e2642;
+  border-radius: 8px;
+  background: #0b0a11;
+  overflow: hidden;
+  user-select: text;
+}
+
+.ls-diff-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: #171324;
+  border-bottom: 1px solid #2b233d;
+  font: 10.5px ui-monospace, Consolas, monospace;
+  color: #bfb8d4;
+}
+
+.ls-diff-scroll {
+  max-height: 210px;
+  overflow: auto;
+  font: 11px/1.45 ui-monospace, Consolas, monospace;
+}
+
+.ls-diff-line {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  min-width: max-content;
+}
+
+.ls-diff-line .ln {
+  padding: 0 6px;
+  text-align: right;
+  color: #6d6684;
+  border-right: 1px solid #231d33;
+  user-select: none;
+}
+
+.ls-diff-line .tx {
+  padding: 0 8px;
+  white-space: pre;
+}
+
+.ls-diff-line.add {
+  background: rgba(34, 197, 94, 0.14);
+  border-left: 3px solid #34d399;
+  color: #d1fae5;
+}
+
+.ls-diff-line.del {
+  background: rgba(244, 63, 94, 0.15);
+  border-left: 3px solid #fb7185;
+  color: #ffe4e6;
+}
+
+.ls-diff-line.hunk {
+  background: rgba(56, 189, 248, 0.1);
+  border-left: 3px solid #38bdf8;
+  color: #7dd3fc;
+}
+
+.ls-doc-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ls-doc-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid #241e33;
+  background: #161320;
+  font: 10.5px ui-monospace, Consolas, monospace;
+  color: #9b93b3;
+}
+
+.ls-doc-pre {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 12px 13px;
+  overflow: auto;
+  font: 12px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: #e4e0f2;
+  background: #0f0d16;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.ls-doc-md {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 12px 14px 24px;
+  overflow: auto;
+  color: #e6e2f2;
+  background: #110e19;
+  user-select: text;
+  font: 13px/1.55 "Segoe UI", system-ui, sans-serif;
+}
+
+.ls-doc-md h1,
+.ls-doc-md h2,
+.ls-doc-md h3 {
+  color: #f4efff;
+  margin: 12px 0 6px;
+  font-weight: 600;
+}
+
+.ls-doc-md h1 { font-size: 15.5px; border-bottom: 1px solid #2b243c; padding-bottom: 4px; }
+.ls-doc-md h2 { font-size: 13.5px; color: #c4b5fd; }
+.ls-doc-md h3 { font-size: 12.5px; color: #7dd3fc; }
+.ls-doc-md code {
+  background: #1d182b;
+  border: 1px solid #302747;
+  padding: 1px 4px;
+  border-radius: 4px;
+  font: 11.5px ui-monospace, Consolas, monospace;
+}
+
+.ls-doc-md pre {
+  background: #0c0a12;
+  border: 1px solid #2c2440;
+  border-radius: 6px;
+  padding: 8px 10px;
+  overflow-x: auto;
+  font: 11.5px/1.45 ui-monospace, Consolas, monospace;
+}
+
+.ls-empty {
+  border: 1px dashed #332a49;
+  border-radius: 10px;
+  padding: 14px 12px;
+  color: #9e96b6;
+  font-size: 12px;
+  background: rgba(25, 21, 36, 0.55);
+}
+
+.ls-empty code {
+  display: block;
+  margin-top: 8px;
+  padding: 8px;
+  background: #0e0c14;
+  border: 1px solid #2b233d;
+  border-radius: 6px;
+  font: 11px/1.45 ui-monospace, Consolas, monospace;
+  color: #7dd3fc;
+  user-select: text;
+  overflow-x: auto;
+}
+
+/* Reply tabs: Thinking / Why / Next time. Only the inner box scrolls, never the rail or the page. */
+.ls-reply {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ls-reply-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 9px;
+  border-bottom: 1px solid #2b243c;
+}
+
+.ls-reply-pick select {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  background: #0e0c14;
+  border: 1px solid #332a49;
+  border-radius: 6px;
+  color: #ebe6fa;
+  font: 12px "Segoe UI", system-ui, sans-serif;
+}
+
+.ls-reply-pick select:focus-visible,
+.ls-reply-link:focus-visible,
+.ls-reply-thinking:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 1px;
+}
+
+.ls-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: #9e96b6;
+  font: 11px ui-monospace, Consolas, monospace;
+}
+
+.ls-reply-state.run { color: #34d399; }
+.ls-reply-state.stopped { color: #f5b041; }
+.ls-reply-state.error { color: #fb7185; }
+
+.ls-reply-link {
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: #7dd3fc;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-reply-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 9px 18px;
+}
+
+.ls-reply-thinking {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 9px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cfc8e4;
+  font: 12px/1.5 ui-monospace, Consolas, monospace;
+  user-select: text;
+}
+
+.ls-reply-note {
+  flex: none;
+  padding: 5px 9px;
+  border-top: 1px solid #2b243c;
+  color: #847ca0;
+  font-size: 10.5px;
+}
+
+.ls-reply-facts {
+  margin: 0;
+}
+
+.ls-reply-facts dt {
+  margin: 0 0 3px;
+  color: #9e96b6;
+  font: 600 10.5px "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ls-reply-facts dt.warn {
+  color: #f5b041;
+}
+
+.ls-reply-facts dd {
+  margin: 0 0 12px;
+  color: #ebe6fa;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.ls-reply-facts ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.ls-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .ls-resizer {
+    display: none;
+  }
+  .ls-rail {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(92vw, 390px) !important;
+    z-index: 50;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.72);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame-live-btn .ls-dot.live {
+    animation: none;
+  }
+  .frame-live-btn,
+  .ls-tab,
+  .ls-card,
+  .ls-resizer {
+    transition: none;
+  }
+}
+
+/* One thin scrollbar for every box in the sidebar: no arrows, no track. */
+.ls-rail ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ls-rail ::-webkit-scrollbar-button {
+  display: none;
+}
+
+.ls-rail ::-webkit-scrollbar-track,
+.ls-rail ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.ls-rail ::-webkit-scrollbar-thumb {
+  background: rgba(167, 107, 206, 0.38);
+  border-radius: 3px;
+}
+
+.ls-rail ::-webkit-scrollbar-thumb:hover {
+  background: rgba(167, 107, 206, 0.75);
+}
+
+.ls-rail .ls-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Live state of the selected reply: what it is doing, then each tool step. */
+.ls-reply-now {
+  flex: none;
+  max-height: 38%;
+  overflow-y: auto;
+  padding: 7px 9px;
+  border-bottom: 1px solid #2b243c;
+}
+
+.ls-reply-activity {
+  margin-bottom: 4px;
+  color: #34d399;
+  font: 600 11.5px ui-monospace, Consolas, monospace;
+}
+
+.ls-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ls-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+  font: 11px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.ls-steps .name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-steps em {
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.ls-steps .state {
+  flex: none;
+  opacity: 0.75;
+}
+
+.ls-steps li.run .state { color: #34d399; opacity: 1; }
+.ls-steps li.wait .state { color: #f5b041; opacity: 1; }
+.ls-steps li.error .state { color: #fb7185; opacity: 1; }
+
+.ls-reply-hint {
+  color: #847ca0;
+  font-size: 11px;
+  line-height: 1.5;
+}

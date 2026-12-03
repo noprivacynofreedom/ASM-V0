@@ -1,0 +1,92 @@
+/* Scoped typography for the rendered Markdown preview. Tailwind's preflight resets heading
+   and list styles, so the injected writeup HTML needs these back. Kept inside .writeup-preview
+   so nothing leaks into the rest of the CTF UI. */
+
+.writeup-preview {
+  color: inherit;
+  line-height: 1.6;
+  word-break: break-word;
+}
+.writeup-preview > :first-child {
+  margin-top: 0;
+}
+.writeup-preview h1,
+.writeup-preview h2,
+.writeup-preview h3,
+.writeup-preview h4 {
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 1.1em 0 0.5em;
+}
+.writeup-preview h1 {
+  font-size: 1.4rem;
+}
+.writeup-preview h2 {
+  font-size: 1.2rem;
+}
+.writeup-preview h3 {
+  font-size: 1.05rem;
+}
+.writeup-preview h4 {
+  font-size: 0.95rem;
+}
+.writeup-preview p {
+  margin: 0.6em 0;
+}
+.writeup-preview ul,
+.writeup-preview ol {
+  margin: 0.6em 0;
+  padding-left: 1.4em;
+}
+.writeup-preview ul {
+  list-style: disc;
+}
+.writeup-preview ol {
+  list-style: decimal;
+}
+.writeup-preview li {
+  margin: 0.2em 0;
+}
+.writeup-preview a {
+  color: #d97706;
+  text-decoration: underline;
+}
+.dark .writeup-preview a {
+  color: #fbbf24;
+}
+.writeup-preview code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(148, 163, 184, 0.18);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.writeup-preview pre {
+  margin: 0.7em 0;
+  padding: 0.75em 0.9em;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+.dark .writeup-preview pre {
+  background: rgba(0, 0, 0, 0.35);
+}
+.writeup-preview pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+.writeup-preview blockquote {
+  margin: 0.7em 0;
+  padding: 0.2em 0 0.2em 0.9em;
+  border-left: 3px solid rgba(217, 119, 6, 0.6);
+  color: inherit;
+  opacity: 0.85;
+}
+.writeup-preview hr {
+  border: none;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+  margin: 1em 0;
+}

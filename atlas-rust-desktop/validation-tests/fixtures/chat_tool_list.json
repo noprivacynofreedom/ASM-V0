@@ -1,0 +1,1477 @@
+{
+ "captured": "2026-11-29, origin/integration 2bc23bb4, built-in MCP servers, tools/list over stdio",
+ "servers": [
+  {
+   "name": "atlas-commander",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "atlas_project_status",
+     "description": "Show the project root and whether key Atlas files exist. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "list_workspace_files",
+     "description": "List files and folders in a directory under the project root. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "read_workspace_file",
+     "description": "Read a UTF-8 text file under the project root (max 256 KiB). Large files come back in ~24 KB slices; when the result says eof=false, read the next part by calling again with offset=next_offset. Advance offset instead of repeating the same call. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "offset": {
+        "type": "integer",
+        "description": "Byte offset to start reading from (default 0). Use the previous result's next_offset to continue a large file."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "path"
+      ]
+     }
+    },
+    {
+     "name": "verify_workspace_file",
+     "description": "Check a file exists and return its size and SHA-256; optionally compare to an expected hash. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "sha256": {
+        "type": "string",
+        "description": "Optional expected SHA-256."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "path"
+      ]
+     }
+    },
+    {
+     "name": "git_status",
+     "description": "Read-only: current git branch and short status of the project root. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "git_diff",
+     "description": "Read-only: git diff of the project root (truncated to 12 KB). Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "atlas_list_files",
+     "description": "Alias of list_workspace_files. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "relative_path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "write_file",
+     "description": "Write a UTF-8 text file under the project root (max 1 MiB). Creates folders. Refuses existing files unless overwrite=true. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full UTF-8 text of the file."
+       },
+       "overwrite": {
+        "type": "boolean",
+        "description": "Replace the file if it exists. Default false for write_file (true for write_project_file)."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    },
+    {
+     "name": "write_project_file",
+     "description": "Write a UTF-8 text file under the project root (max 1 MiB). Creates folders. Refuses existing files unless overwrite=true. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "content": {
+        "type": "string",
+        "description": "Full UTF-8 text of the file."
+       },
+       "overwrite": {
+        "type": "boolean",
+        "description": "Replace the file if it exists. Default false for write_file (true for write_project_file)."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "path",
+       "content"
+      ]
+     }
+    },
+    {
+     "name": "patch_file",
+     "description": "Surgically replace exact old_text with new_text in an existing UTF-8 text file under the project root (max 1 MiB) without rewriting the whole file. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "old_text": {
+        "type": "string",
+        "description": "Exact existing text to replace (first match)."
+       },
+       "new_text": {
+        "type": "string",
+        "description": "Replacement text."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "path",
+       "old_text",
+       "new_text"
+      ]
+     }
+    },
+    {
+     "name": "atlas_list_conversations",
+     "description": "List lightweight conversation summaries (from /api/conversations or local data.json fallback) without loading full message histories. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "all",
+         "swarm",
+         "chat"
+        ],
+        "description": "Filter by conversation kind (default all)."
+       },
+       "archived": {
+        "type": "string",
+        "enum": [
+         "all",
+         "only",
+         "exclude"
+        ],
+        "description": "Filter by archive state (default all)."
+       },
+       "q": {
+        "type": "string",
+        "description": "Optional case-insensitive search substring."
+       },
+       "limit": {
+        "type": "integer",
+        "description": "Max items to return (1-1000, default 50)."
+       },
+       "offset": {
+        "type": "integer",
+        "description": "Pagination offset (default 0)."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "atlas_swarm_runs",
+     "description": "List lightweight swarm run summaries from /api/ops/swarm/runs?summary=1. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "summary": {
+        "type": "boolean",
+        "description": "Omit verbose per-worker log lines/routes (default true)."
+       },
+       "category": {
+        "type": "string",
+        "description": "Optional category filter (code, research, writing, data, design, other)."
+       },
+       "state": {
+        "type": "string",
+        "description": "Optional state filter (queued, running, stalled, done, failed, timeout, cancelled)."
+       },
+       "limit": {
+        "type": "integer",
+        "description": "Max runs to return (1-200, default 40)."
+       },
+       "lines": {
+        "type": "integer",
+        "description": "Max log lines per worker when summary=false (0-200, default 40)."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "atlas_archive_item",
+     "description": "Archive or unarchive a conversation or swarm run via the local Atlas server. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "conversation",
+         "swarm_run"
+        ],
+        "description": "Target item type."
+       },
+       "item_id": {
+        "type": "string",
+        "description": "Conversation ID or swarm run_id."
+       },
+       "archived": {
+        "type": "boolean",
+        "description": "True to archive, false to unarchive (default true)."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "kind",
+       "item_id"
+      ]
+     }
+    },
+    {
+     "name": "web_search",
+     "description": "Search the web. Returns title, url and snippet for each result. Needs ATLAS_BRAVE_API_KEY or ATLAS_SEARXNG_URL. The query leaves this computer. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Search words."
+       },
+       "max_results": {
+        "type": "integer",
+        "description": "1 to 10, default 5."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "query"
+      ]
+     }
+    },
+    {
+     "name": "book_search",
+     "description": "Search the Project Gutenberg book catalog. Returns public-domain catalog entries and viewer links. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Title, author, or topic."
+       },
+       "limit": {
+        "type": "integer",
+        "description": "1 to 10, default 5."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "query"
+      ]
+     }
+    },
+    {
+     "name": "book_list",
+     "description": "List popular Project Gutenberg catalog entries, optionally filtered by topic or language. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "topic": {
+        "type": "string"
+       },
+       "language": {
+        "type": "string",
+        "description": "Two-letter language code."
+       },
+       "page": {
+        "type": "integer",
+        "description": "1 to 100."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "book_view",
+     "description": "Show catalog details, supported formats, and the official browser viewer link for a book. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "book_id": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "book_id"
+      ]
+     }
+    },
+    {
+     "name": "book_read",
+     "description": "Read a bounded text excerpt from a public-domain catalog entry. Does not save a file. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "book_id": {
+        "type": "string"
+       },
+       "max_chars": {
+        "type": "integer",
+        "description": "1 to 12000, default 5000."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "book_id"
+      ]
+     }
+    },
+    {
+     "name": "book_download",
+     "description": "Download one public-domain catalog entry as TXT or EPUB into downloads/books under the project root. Existing files are never replaced. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "book_id": {
+        "type": "string"
+       },
+       "format": {
+        "type": "string",
+        "enum": [
+         "TXT",
+         "EPUB"
+        ]
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "book_id",
+       "format"
+      ]
+     }
+    },
+    {
+     "name": "atlas_read_file",
+     "description": "Alias of read_workspace_file. Project root: C:/atlas/project.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "relative_path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       },
+       "path": {
+        "type": "string",
+        "description": "Path relative to the project root C:/atlas/project (absolute paths inside it also work), e.g. \"server.py\"."
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  },
+  {
+   "name": "browser",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "browser_open",
+     "description": "Open a URL in the browser.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "url": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "url"
+      ]
+     }
+    },
+    {
+     "name": "browser_click",
+     "description": "Click an element by CSS selector or visible text.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "selector": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "browser_type",
+     "description": "Type text into an input (selector).",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "selector": {
+        "type": "string"
+       },
+       "text": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "selector",
+       "text"
+      ]
+     }
+    },
+    {
+     "name": "browser_press",
+     "description": "Press a key, e.g. Enter, Tab, Control+A.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "key": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "key"
+      ]
+     }
+    },
+    {
+     "name": "browser_screenshot",
+     "description": "Screenshot the current page (PNG).",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "full_page": {
+        "type": "boolean"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "browser_get_text",
+     "description": "Get visible text of an element (selector) or the whole page.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "selector": {
+        "type": "string"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "browser_eval",
+     "description": "Evaluate a JavaScript expression in the page and return the JSON result.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "js": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "js"
+      ]
+     }
+    },
+    {
+     "name": "browser_wait",
+     "description": "Wait for a selector or a number of milliseconds.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "selector": {
+        "type": "string"
+       },
+       "ms": {
+        "type": "integer"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "browser_tabs",
+     "description": "List open tabs.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+     }
+    },
+    {
+     "name": "browser_close",
+     "description": "Close the browser and discard sandbox state.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": []
+     }
+    }
+   ]
+  },
+  {
+   "name": "github",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "github_list_repos",
+     "description": "List repositories of the signed-in user, or of an owner.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "owner": {
+        "type": "string"
+       },
+       "limit": {
+        "type": "integer"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "github_list_issues",
+     "description": "List issues (not PRs) of a repo.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "open",
+         "closed",
+         "all"
+        ]
+       },
+       "limit": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo"
+      ]
+     }
+    },
+    {
+     "name": "github_get_issue",
+     "description": "Read one issue with its comments.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "number": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo",
+       "number"
+      ]
+     }
+    },
+    {
+     "name": "github_list_prs",
+     "description": "List pull requests of a repo.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "state": {
+        "type": "string",
+        "enum": [
+         "open",
+         "closed",
+         "all"
+        ]
+       },
+       "limit": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo"
+      ]
+     }
+    },
+    {
+     "name": "github_get_pr",
+     "description": "Read one pull request with its changed files.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "number": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo",
+       "number"
+      ]
+     }
+    },
+    {
+     "name": "github_get_file",
+     "description": "Read a file (or list a folder) at a branch, tag or commit.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "path": {
+        "type": "string"
+       },
+       "ref": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "path"
+      ]
+     }
+    },
+    {
+     "name": "github_list_branches",
+     "description": "List branches of a repo.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "limit": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "repo"
+      ]
+     }
+    },
+    {
+     "name": "github_create_issue",
+     "description": "Open a new issue.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "title": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "title"
+      ]
+     }
+    },
+    {
+     "name": "github_comment",
+     "description": "Comment on an issue or pull request.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "number": {
+        "type": "integer"
+       },
+       "body": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "number",
+       "body"
+      ]
+     }
+    },
+    {
+     "name": "github_create_branch",
+     "description": "Create a branch from another branch (default: the repo's default branch).",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "branch": {
+        "type": "string"
+       },
+       "from": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "branch"
+      ]
+     }
+    },
+    {
+     "name": "github_put_file",
+     "description": "Create or update one file with a commit on a branch. Pass sha to update an existing file.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "path": {
+        "type": "string"
+       },
+       "content": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       },
+       "branch": {
+        "type": "string"
+       },
+       "sha": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "path",
+       "content",
+       "message",
+       "branch"
+      ]
+     }
+    },
+    {
+     "name": "github_create_pr",
+     "description": "Open a pull request from head into base.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "repo": {
+        "type": "string",
+        "description": "owner/name, e.g. \"octocat/hello-world\""
+       },
+       "title": {
+        "type": "string"
+       },
+       "head": {
+        "type": "string"
+       },
+       "base": {
+        "type": "string"
+       },
+       "body": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "repo",
+       "title",
+       "head",
+       "base"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "test_suite",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "test_suite_list",
+     "description": "List test suite Kanban features, tickboxes, column counts, and recent launch/run feedback logs.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "status": {
+        "type": "string"
+       },
+       "include_runs": {
+        "type": "boolean"
+       },
+       "run_limit": {
+        "type": "integer"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "test_suite_add",
+     "description": "Add a new test feature card to the Kanban test suite with optional checklist tickboxes.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "ticks": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "feedback": {
+        "type": "string"
+       },
+       "author": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title"
+      ]
+     }
+    },
+    {
+     "name": "test_suite_update",
+     "description": "Update a test feature: toggle or set a tickbox, add a tickbox, move column status (queued|testing|passed|failed), or attach model feedback.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "feature_id": {
+        "type": "string"
+       },
+       "status": {
+        "type": "string"
+       },
+       "toggle_tick": {
+        "type": "string"
+       },
+       "tick_id": {
+        "type": "string"
+       },
+       "tick_done": {
+        "type": "boolean"
+       },
+       "add_tick": {
+        "type": "string"
+       },
+       "feedback": {
+        "type": "string"
+       },
+       "author": {
+        "type": "string"
+       },
+       "title": {
+        "type": "string"
+       },
+       "description": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "feature_id"
+      ]
+     }
+    },
+    {
+     "name": "test_suite_log_run",
+     "description": "Record an app launch or test pass with build/session label, summary, and optional per-feature feedback/status updates.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "summary": {
+        "type": "string"
+       },
+       "kind": {
+        "type": "string"
+       },
+       "author": {
+        "type": "string"
+       },
+       "feature_feedback": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "feature_id": {
+           "type": "string"
+          },
+          "status": {
+           "type": "string"
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "feature_id"
+         ]
+        }
+       }
+      },
+      "required": [
+       "summary"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "swarm_workspace",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "swarm_runs",
+     "description": "List recent swarm runs (id, status, goal). Start here to get a run_id.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "limit": {
+        "type": "integer"
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "swarm_files",
+     "description": "List the files a swarm run saved (answers as .md, code under code/).",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "run_id": {
+        "type": "string",
+        "description": "Swarm run id, e.g. sw12ab34cd (from swarm_runs)."
+       }
+      },
+      "required": [
+       "run_id"
+      ]
+     }
+    },
+    {
+     "name": "swarm_read_file",
+     "description": "Read one file a swarm run saved. path comes from swarm_files, e.g. \"code/app.py\".",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "run_id": {
+        "type": "string",
+        "description": "Swarm run id, e.g. sw12ab34cd (from swarm_runs)."
+       },
+       "path": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "run_id",
+       "path"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "brain",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "brain_repo_state",
+     "description": "Fast (<2 KB) live repository state for coding turns: current git branch, HEAD, modified files, active STATE.json file locks, pending INBOX.md items, recent IDEA_STREAM.md pivots/drops, CodeRabbit PR digest, and latest DEVLOG.md entry. Call this first instead of loading books.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "refresh": {
+        "type": "boolean",
+        "description": "Refresh snapshot files on disk (default true)."
+       }
+      },
+      "required": []
+     }
+    },
+    {
+     "name": "brain_search_knowledge",
+     "description": "Sub-millisecond SQLite FTS5 BM25 search over the Obsidian vault (architecture, decisions, notes), DEVLOG history, and full books (EPUB/MOBI/AZW3/PDF/MD). Returns cited excerpts without bloating context.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string",
+        "description": "Keywords, concept, API name, or question."
+       },
+       "scope": {
+        "type": "string",
+        "enum": [
+         "all",
+         "notes",
+         "decisions",
+         "books",
+         "devlog",
+         "state"
+        ],
+        "description": "Filter by 'books', 'decisions', 'notes', 'devlog', 'state', or 'all' (default)."
+       },
+       "limit": {
+        "type": "integer",
+        "description": "Max excerpts to return (1-15, default 5)."
+       }
+      },
+      "required": [
+       "query"
+      ]
+     }
+    },
+    {
+     "name": "brain_check_references",
+     "description": "Mandatory dead-code safety gate: scans Rust (.rs), Python (.py), HTML/JS/TS, PowerShell, and release bundle manifests for symbol or file references, flagging dynamic Tauri IPC, DOM onclick/id, and MCP TOOL_TIERS bindings before any code is quarantined or deleted.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "symbol": {
+        "type": "string",
+        "description": "Function, class, tool name, or relative file path."
+       },
+       "include_tests": {
+        "type": "boolean",
+        "description": "Include test suite references (default true)."
+       }
+      },
+      "required": [
+       "symbol"
+      ]
+     }
+    },
+    {
+     "name": "brain_claim_task",
+     "description": "Claim a task and lock owned file paths in STATE.json (30-min auto-expiring lease) so parallel agents do not repeat work or overwrite each other's files.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "task_id": {
+        "type": "string",
+        "description": "Short task identifier, e.g. 'fix-llm-fallback'."
+       },
+       "agent": {
+        "type": "string",
+        "description": "Your agent/model identifier, e.g. 'antigravity' or 'coder'."
+       },
+       "files": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Relative paths you will edit."
+       },
+       "summary": {
+        "type": "string",
+        "description": "Concise description of work in progress."
+       },
+       "ttl_seconds": {
+        "type": "integer",
+        "description": "Lock lease duration in seconds (default 1800)."
+       },
+       "force": {
+        "type": "boolean",
+        "description": "Override conflicting locks only if explicitly instructed."
+       }
+      },
+      "required": [
+       "task_id",
+       "agent"
+      ]
+     }
+    },
+    {
+     "name": "brain_release_task",
+     "description": "Release a claimed task lock in STATE.json when finished, and optionally prepend a verified completion entry to DEVLOG.md + refresh 00-LIVE-STATE.md and CONTEXT_PACK.md.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "task_id": {
+        "type": "string",
+        "description": "Task identifier passed to brain_claim_task."
+       },
+       "agent": {
+        "type": "string",
+        "description": "Agent releasing the lock."
+       },
+       "devlog_summary": {
+        "type": "string",
+        "description": "If set, prepends this summary to DEVLOG.md."
+       },
+       "files_changed": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "verification": {
+        "type": "string",
+        "description": "Compiler/test verification evidence, e.g. 'PASS (py_compile + 18 tests)'."
+       },
+       "next_step": {
+        "type": "string",
+        "description": "Exact next action for subsequent agents."
+       }
+      },
+      "required": [
+       "task_id"
+      ]
+     }
+    },
+    {
+     "name": "brain_log_devlog",
+     "description": "Zero-middleman auto-handoff: prepend a timestamped progress entry to DEVLOG.md (auto-rotating entries past 15 into DEVLOG_ARCHIVE.md), sync ctx_sync, and regenerate 00-LIVE-STATE.md + CONTEXT_PACK.md.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "agent": {
+        "type": "string",
+        "description": "Agent/model name."
+       },
+       "summary": {
+        "type": "string",
+        "description": "What was built, fixed, or decided."
+       },
+       "files_changed": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "verification": {
+        "type": "string",
+        "description": "PASS/FAIL + commands run."
+       },
+       "next_step": {
+        "type": "string",
+        "description": "Concrete next step for the next AI session."
+       }
+      },
+      "required": [
+       "agent",
+       "summary"
+      ]
+     }
+    },
+    {
+     "name": "brain_log_idea",
+     "description": "Passive idea & pivot capture: silently record a user idea [IDEA], unfinished thought [WIP], or cancelled direction [DROPPED] into IDEA_STREAM.md so nothing is forgotten or resurrected.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "The idea, unfinished work note, or dropped direction."
+       },
+       "tag": {
+        "type": "string",
+        "enum": [
+         "IDEA",
+         "WIP",
+         "DROPPED"
+        ],
+        "description": "Status tag (default IDEA)."
+       },
+       "source": {
+        "type": "string",
+        "description": "Origin (e.g. 'user', 'antigravity', 'atlas-chat')."
+       }
+      },
+      "required": [
+       "text"
+      ]
+     }
+    },
+    {
+     "name": "brain_drop_inbox",
+     "description": "Append a structured task or feature direction straight into INBOX.md for automatic agent pickup.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Short heading for the inbox item."
+       },
+       "body": {
+        "type": "string",
+        "description": "Actionable bullet points or specification."
+       },
+       "source": {
+        "type": "string",
+        "description": "Who queued it."
+       }
+      },
+      "required": [
+       "title",
+       "body"
+      ]
+     }
+    },
+    {
+     "name": "brain_write_note",
+     "description": "Write or append a structured Markdown note in the Obsidian Brain vault ('01-Architecture', '02-Decisions', '03-Books', '04-Quarantine') and immediately index it into SQLite FTS5.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Note title."
+       },
+       "content": {
+        "type": "string",
+        "description": "Markdown body."
+       },
+       "folder": {
+        "type": "string",
+        "enum": [
+         "00-Live-State",
+         "01-Architecture",
+         "02-Decisions",
+         "03-Books",
+         "04-Quarantine"
+        ]
+       },
+       "target": {
+        "type": "string",
+        "enum": [
+         "repo",
+         "data"
+        ],
+        "description": "'repo' (docs/brain, git-tracked) or 'data' (<ATLAS_DATA_DIR>/AtlasBrain)."
+       },
+       "append": {
+        "type": "boolean",
+        "description": "Append to existing note instead of replacing (default false)."
+       },
+       "tags": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "source": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "title",
+       "content"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "quality_board",
+   "state": "online",
+   "process_running": true,
+   "tools": [
+    {
+     "name": "kanban_list",
+     "description": "Read the Quality Kanban Tileboard (QUEUED, IN PROGRESS, PEER REVIEW, VERIFIED 85+, NEEDS REWORK), App Health delta, and Model Speed-vs-Quality leaderboard.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "column": {
+        "type": "string",
+        "description": "Optional column filter: queued, in_progress, peer_review, verified, needs_rework."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "kanban_record",
+     "description": "Record a completed unit of work or ingest a Git commit onto the Quality Kanban Tileboard.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "title": {
+        "type": "string",
+        "description": "Short work title (optional when commit_sha is given)."
+       },
+       "commit_sha": {
+        "type": "string",
+        "description": "Optional git commit SHA or 'HEAD' to ingest automatically."
+       },
+       "author_model": {
+        "type": "string",
+        "description": "Model that wrote the change, e.g. coder, tasks, cloud:gemini."
+       },
+       "how_and_why": {
+        "type": "string",
+        "description": "Concise explanation of root cause, what changed, and why."
+       },
+       "column": {
+        "type": "string",
+        "description": "Initial column (default peer_review)."
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "kanban_review",
+     "description": "Run dual local + cloud peer review (0-100) on a Kanban tile, or approve / requeue it.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "card_id": {
+        "type": "string",
+        "description": "Target Kanban tile ID (e.g. qtile-...)."
+       },
+       "action": {
+        "type": "string",
+        "description": "review (default), approve, requeue, rework, or move."
+       },
+       "column": {
+        "type": "string",
+        "description": "Target column when action='move'."
+       },
+       "local_model": {
+        "type": "string",
+        "description": "Local reviewer alias (default mentor)."
+       },
+       "cloud_model": {
+        "type": "string",
+        "description": "Cloud reviewer ID (default cloud:gemini)."
+       },
+       "note": {
+        "type": "string",
+        "description": "Optional reviewer note."
+       }
+      },
+      "additionalProperties": false,
+      "required": [
+       "card_id"
+      ]
+     }
+    },
+    {
+     "name": "kanban_benchmark",
+     "description": "Benchmark 1 to 4 models on inference speed (tok/s, TTFT) and code quality, updating .atlas/model_benchmarks.json.",
+     "inputSchema": {
+      "type": "object",
+      "properties": {
+       "models": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "1-4 model IDs, e.g. ['coder', 'mentor', 'cloud:gemini']."
+       },
+       "prompt": {
+        "type": "string",
+        "description": "Optional coding benchmark prompt."
+       }
+      },
+      "additionalProperties": false
+     }
+    }
+   ]
+  }
+ ]
+}

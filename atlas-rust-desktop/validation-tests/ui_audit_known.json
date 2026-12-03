@@ -1,0 +1,3 @@
+{
+  "axe:label-content-name-mismatch | button[data-bot-id]": "Bot cards keep a short spoken name (bot name, model, state, chat count) on purpose: UI-A11Y-2026-11-18.md F7. The card shows more text than the name holds. The bot name is in the name, so voice control by bot name works."
+}

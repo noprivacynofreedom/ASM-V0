@@ -1,0 +1,437 @@
+{
+  "hexstrike-no-rebuild": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_hexstrike_docker_start.py"
+    ],
+    "left_by_hand": "Real Docker Desktop: stop the atlas-hexstrike container, click Start backend, see ONLINE in about a minute with no image build. The tests use a fake docker."
+  },
+  "room-ages": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs",
+      "atlas-rust-desktop/validation-tests/test_swarm_room.py"
+    ],
+    "left_by_hand": ""
+  },
+  "bot-file-search": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_commander_search_and_lines.py"
+    ],
+    "left_by_hand": "That a real model picks search_files for this question and answers with the file and line without paging. The tests prove the tool finds the line and is always offered."
+  },
+  "bot-code-review": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_github_mcp.py"
+    ],
+    "left_by_hand": "A real GitHub sign-in and a real pull request, and the model choosing github_get_pr_review. The tests use a fake GitHub API."
+  },
+  "hexstrike-driver": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/test_hexstrike_driver.py"
+    ],
+    "left_by_hand": "A real HexStrike run (needs Docker or the PC install) producing real tool output. The screen test uses a fake backend with the real driver code."
+  },
+  "next-op-tools-a": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "next-op-tools-b": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "next-nav-contrast": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "next-error-red": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "chat-bigfile": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_commander_search_and_lines.py",
+      "atlas-rust-desktop/validation-tests/test_commander_read_slices.py"
+    ],
+    "left_by_hand": "A real local model asked what server.py does: that it reads a few times and then answers. The tests prove the big-file tools work by line; the model choice is not tested."
+  },
+  "ied-scope-box": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "chat-thoughts-scroll": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "install-data": {
+    "level": "part",
+    "tests": [
+      "tests/test_state_file_safety.py",
+      "tests/test_page_save_keeps_replies.py"
+    ],
+    "left_by_hand": "Installing a new build over the old one on the PC: the installer, the install folder and the data folder link. The tests prove saved chats and bots survive a bad or locked data file."
+  },
+  "chat-send": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_send_stop_button.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "chat-stop": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_send_stop_button.mjs",
+      "atlas-rust-desktop/validation-tests/test_parallel_background_chats.py"
+    ],
+    "left_by_hand": ""
+  },
+  "library-open": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "swarm-background": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_swarm.mjs",
+      "atlas-rust-desktop/validation-tests/test_swarm_run.py"
+    ],
+    "left_by_hand": ""
+  },
+  "a11y-keyboard": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_ui_audit.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "a11y-narrow": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_ui_audit.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_page_never_scrolls.mjs"
+    ],
+    "left_by_hand": "The chat page passes at 320 px. The shell top bar clips the page tabs at the 760 px window minimum (known bug, marked as an expected failure in e2e_reg_shell_pages.mjs); once fixed this can become full."
+  },
+  "live-resize": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": "Dragging the left edge of the LIVE panel is unreliable over the chat (item 16 of the report). The test is marked as an expected failure until it is fixed."
+  },
+  "models-auto-code": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_model_router.py"
+    ],
+    "left_by_hand": ""
+  },
+  "cloud-pod-up": {
+    "level": "none",
+    "tests": [],
+    "left_by_hand": "Costs money and needs a real RunPod pod: run python runpod_pod.py up and chat. No test starts a pod."
+  },
+  "swarm-steps": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_swarm.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "swarm-bg-link": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_swarm.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "kanban-open": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_quality_board.py"
+    ],
+    "left_by_hand": "Opening the board through TEST SUITE > QUALITY BOARD. The Test Suite tab is being rebuilt; the test opens the board with the message the shell sends and checks five columns and no page scroll."
+  },
+  "hexstrike-start": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/test_hexstrike_docker_start.py",
+      "atlas-rust-desktop/validation-tests/test_hexstrike_find_checkout.py"
+    ],
+    "left_by_hand": "A real start on Docker or This PC with the backend actually reaching ONLINE. The screen test only checks that Start backend asks Atlas to start it and the page shows ONLINE."
+  },
+  "rel-progress-idle": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_reply.mjs",
+      "tests/test_progress_box.py"
+    ],
+    "left_by_hand": ""
+  },
+  "ied-live-jobs": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/test_hexstrike_scope.py"
+    ],
+    "left_by_hand": "A real run on a lab target with HexStrike online. The screen test feeds a fake job table."
+  },
+  "activity-close": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "look-theme": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "look-logo": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_logo_orb.py"
+    ],
+    "left_by_hand": ""
+  },
+  "chat-plain-fast": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_tool_gate.py"
+    ],
+    "left_by_hand": "How fast the answer starts on the real model. The tests prove a plain question sends no tool schemas and shows no tool call, which is what made it slow."
+  },
+  "chat-tools-still": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_tool_gate.py"
+    ],
+    "left_by_hand": ""
+  },
+  "web-picker": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_cloud_picker.py"
+    ],
+    "left_by_hand": ""
+  },
+  "ctf-dashboard": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/test_ied_dashboard_kept.py"
+    ],
+    "left_by_hand": ""
+  },
+  "ctf-search": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "llamaswap-page": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": "Actually loading and unloading a model on the GPU. This build page shows each model and its state but has no load or unload buttons, so the card text may be out of date."
+  },
+  "live-open": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "reasoning-tabs": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs",
+      "atlas-rust-desktop/validation-tests/test_reply_insights.py",
+      "atlas-rust-desktop/validation-tests/test_cloud_live_reasoning.py",
+      "atlas-rust-desktop/validation-tests/test_cloud_openai_stream.py"
+    ],
+    "left_by_hand": "A real cloud model reply (real key and provider) with Live on. The screen test uses a local fake model that streams thinking."
+  },
+  "models-cloud-group": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_cloud_picker.py"
+    ],
+    "left_by_hand": ""
+  },
+  "models-cloud-chat": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_cloud_picker.py",
+      "atlas-rust-desktop/validation-tests/test_cloud_mcp_tools.py",
+      "atlas-rust-desktop/validation-tests/test_cloud_openai_stream.py"
+    ],
+    "left_by_hand": "A real cloud provider with a real key answering a message. The tests use fake provider replies."
+  },
+  "models-auto": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_model_router.py"
+    ],
+    "left_by_hand": ""
+  },
+  "runpod-models": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_runpod_models.py"
+    ],
+    "left_by_hand": "Typing /models in the chat against a real pod. The tests use a fake Ollama and the command code, not the chat page."
+  },
+  "ops-gpu": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": "Real GPU counters from the Rust command. The screen test feeds changing fake numbers and checks the page follows them."
+  },
+  "suite-theme": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/test_nav_theme_backdrop.py"
+    ],
+    "left_by_hand": "Open TEST SUITE: no theme switcher, Atlas Web look. The only test reads source text and the tab is being rebuilt by another agent."
+  },
+  "ied-tab": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "ied-hide-name": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": "Users and Leaderboard (admin pages) do not show the name: not tested. The top strip toggle is."
+  },
+  "no-scrollbars": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "bot-menu": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs",
+      "atlas-rust-desktop/validation-tests/test_bot_context_menu.py"
+    ],
+    "left_by_hand": ""
+  },
+  "bot-menu-keys": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_chat.mjs"
+    ],
+    "left_by_hand": ""
+  },
+  "room-live": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_pages.mjs",
+      "atlas-rust-desktop/validation-tests/test_swarm_room.py"
+    ],
+    "left_by_hand": ""
+  },
+  "rel-runaway": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_reply.mjs",
+      "atlas-rust-desktop/validation-tests/test_output_guard.py"
+    ],
+    "left_by_hand": "That the real local model ends a short answer by itself. The tests prove Atlas cuts a model that repeats itself and shows a notice."
+  },
+  "rel-english": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_reply.mjs",
+      "atlas-rust-desktop/validation-tests/test_output_guard.py"
+    ],
+    "left_by_hand": "That a real model answers in English. The tests prove the English instruction is sent and unasked Chinese is cut with a notice."
+  },
+  "rel-failed-history": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_reply.mjs",
+      "tests/test_history_for_model.py"
+    ],
+    "left_by_hand": ""
+  },
+  "rust-demos": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs",
+      "atlas-rust-desktop/validation-tests/test_rust_tools_wired.py"
+    ],
+    "left_by_hand": "The real compiled Rust demo run by the Tauri command. The screen test answers that command with a fake."
+  },
+  "reason-think": {
+    "level": "full",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_reply.mjs",
+      "atlas-rust-desktop/validation-tests/test_combined_reasoning.py"
+    ],
+    "left_by_hand": ""
+  },
+  "vnc-every-tool": {
+    "level": "part",
+    "tests": [
+      "atlas-rust-desktop/validation-tests/e2e_reg_shell_ied.mjs"
+    ],
+    "left_by_hand": "The noVNC sandbox desktop itself (the sandbox must run). The test checks the Desktop tab is on a tool run panel."
+  }
+}
